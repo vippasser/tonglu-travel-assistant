@@ -455,16 +455,20 @@ class TicketPaymentInput(BaseModel):
     ticket_type: str = Field(default="adult", description="票型：adult/student/senior")
     quantity: int = Field(default=1, description="购票数量")
     payment_method: str = Field(default="wechat", description="支付方式：wechat/alipay")
+    user_level: str = Field(default="normal", description="会员等级：normal/monthly/yearly/lifetime")
 
 
 class TicketPaymentOutput(BaseModel):
     """购票支付节点的输出"""
     order_id: str = Field(..., description="订单ID")
-    payment_url: str = Field(..., description="支付链接")
+    payment_url: str = Field(default="", description="支付链接")
     qr_code: str = Field(default="", description="支付二维码")
+    deep_link: str = Field(default="", description="小程序跳转链接")
     amount: float = Field(..., description="支付金额")
     discount_applied: str = Field(default="", description="应用的优惠")
-    status: str = Field(..., description="订单状态")
+    status: str = Field(..., description="订单状态: pending/demo/success/failed")
+    message: str = Field(default="", description="支付提示信息")
+    expire_time: str = Field(default="", description="订单过期时间")
 
 
 # 26. 实时导航节点
