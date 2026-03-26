@@ -19,6 +19,7 @@ from graphs.nodes.story_generation_node import story_generation_node
 from graphs.nodes.audio_broadcast_node import audio_broadcast_node
 from graphs.nodes.weather_service_node import weather_service_node
 from graphs.nodes.restaurant_recommend_node import restaurant_recommend_node
+from graphs.nodes.hotel_recommend_node import hotel_recommend_node
 
 
 # ==================== 条件判断函数 ====================
@@ -106,6 +107,16 @@ builder.add_node(
     }
 )
 
+# 7. 酒店推荐节点
+builder.add_node(
+    "hotel_recommend",
+    hotel_recommend_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/hotel_recommend_llm_cfg.json"
+    }
+)
+
 # 设置入口点
 builder.set_entry_point("intent_recognition")
 
@@ -116,8 +127,8 @@ builder.add_conditional_edges(
     path_map={
         "景点识别": "scenic_recognition",
         "天气服务": "weather_service",
-        "美食推荐": "restaurant_recommend",  # 美食推荐
-        "酒店推荐": END,  # 后续实现
+        "美食推荐": "restaurant_recommend",
+        "酒店推荐": "hotel_recommend",  # 酒店推荐
         "购票服务": END,  # 后续实现
         "其他服务": END
     }
@@ -133,6 +144,9 @@ builder.add_edge("weather_service", END)
 
 # 美食推荐流程
 builder.add_edge("restaurant_recommend", END)
+
+# 酒店推荐流程
+builder.add_edge("hotel_recommend", END)
 
 # 编译图
 main_graph = builder.compile()

@@ -15,7 +15,10 @@
 ### 3. 美食推荐 ✅
 用户询问美食 → AI识别意图 → 从知识库检索餐厅 → 返回推荐列表和理由
 
-### 4. 其他功能（规划中）
+### 4. 酒店推荐 ✅
+用户询问住宿 → AI识别意图 → 从知识库检索酒店/民宿 → 返回推荐列表和理由
+
+### 5. 其他功能（规划中）
 - 智能购票
 - AI伴游
 - 行程规划
@@ -30,12 +33,13 @@
 | 节点名 | 文件位置 | 类型 | 功能描述 | 分支逻辑 | 配置文件 |
 |-------|---------|------|---------|---------|---------|
 | intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店等） | - | `config/intent_recognition_llm_cfg.json` |
-| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, 其他→END | - |
+| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, "酒店推荐"→hotel_recommend, 其他→END | - |
 | scenic_recognition | `nodes/scenic_recognition_node.py` | agent | 使用多模态模型识别图片中的景点 | - | `config/scenic_recognition_llm_cfg.json` |
 | story_generation | `nodes/story_generation_node.py` | agent | 从知识库检索并生成有趣的景点故事 | - | `config/story_generation_llm_cfg.json` |
 | audio_broadcast | `nodes/audio_broadcast_node.py` | task | 将景点故事转换为语音输出 | - | - |
 | weather_service | `nodes/weather_service_node.py` | task | 查询桐庐实时天气，返回天气描述和游玩建议 | - | - |
 | restaurant_recommend | `nodes/restaurant_recommend_node.py` | agent | 从知识库检索桐庐特色餐厅，生成推荐列表 | - | `config/restaurant_recommend_llm_cfg.json` |
+| hotel_recommend | `nodes/hotel_recommend_node.py` | agent | 从知识库检索桐庐酒店/民宿，生成推荐列表 | - | `config/hotel_recommend_llm_cfg.json` |
 
 **类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支) / looparray(列表循环) / loopcond(条件循环)
 
@@ -50,7 +54,7 @@
     ├─ 景点识别 → 景点识别 (scenic_recognition) → 故事生成 (story_generation) → 语音播报 (audio_broadcast) → END
     ├─ 天气服务 → 天气查询 (weather_service) → END
     ├─ 美食推荐 → 美食推荐 (restaurant_recommend) → END
-    ├─ 酒店推荐 → END (待实现)
+    ├─ 酒店推荐 → 酒店推荐 (hotel_recommend) → END
     ├─ 购票服务 → END (待实现)
     └─ 其他服务 → END
 ```
@@ -63,6 +67,7 @@
 - **audio_broadcast**: 语音合成 (TTS - zh_female_vv_uranus_bigtts)
 - **weather_service**: Web搜索 (获取实时天气数据)
 - **restaurant_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **hotel_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 
 ## 配置文件说明
 
@@ -114,9 +119,9 @@
 ✅ 景点识别与语音讲解核心功能
 ✅ 实时天气查询功能
 ✅ 美食推荐功能
+✅ 酒店推荐功能
 
 ### 第二阶段（待开发）
-- [ ] 酒店推荐节点
 - [ ] 智能购票节点
 - [ ] 行程规划节点
 
@@ -149,6 +154,7 @@
 
 1. 所有景点资料需要导入知识库
 2. 美食餐厅资料需要导入知识库（使用 tonglu_restaurant 数据集）
+3. 酒店民宿资料需要导入知识库（使用 tonglu_hotel 数据集）
 
 ## 数据管理指南
 
@@ -165,6 +171,21 @@ coze-coding-ai knowledge add \
 人均：80-100元
 营业时间：11:00-21:00
 简介：本地人气餐厅，主打桐庐特色菜，食材新鲜，口味地道"
+```
+
+### 导入酒店资料到知识库
+
+使用命令行工具导入：
+
+```bash
+coze-coding-ai knowledge add \
+  --dataset tonglu_hotel \
+  --content "酒店名称：桐庐开元名都大酒店
+类型：星级酒店
+位置：桐庐县城中心
+价格：300-600元/晚
+设施：恒温泳池、自助餐厅、商务会议室
+简介：县城地标酒店，交通便利，服务完善"
 ```
 
 ### 批量导入示例

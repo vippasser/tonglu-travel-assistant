@@ -57,6 +57,7 @@ class GraphOutput(BaseModel):
     story_audio_size: int = Field(default=0, description="音频文件大小（字节）")
     weather_description: str = Field(default="", description="天气描述")
     restaurant_list: List[Dict[str, Any]] = Field(default_factory=list, description="推荐餐厅列表")
+    hotel_list: List[Dict[str, Any]] = Field(default_factory=list, description="推荐酒店列表")
     function_response: str = Field(default="", description="其他功能的响应结果")
     error_message: str = Field(default="", description="错误信息")
 
