@@ -18,8 +18,10 @@
 ### 4. 酒店推荐 ✅
 用户询问住宿 → AI识别意图 → 从知识库检索酒店/民宿 → 返回推荐列表和理由
 
-### 5. 其他功能（规划中）
-- 智能购票
+### 5. 智能购票 ✅
+用户询问门票 → AI识别景点 → 查询票价和购票方式 → 返回门票信息和优惠提示
+
+### 6. 其他功能（规划中）
 - AI伴游
 - 行程规划
 - 找洗手间
@@ -33,13 +35,14 @@
 | 节点名 | 文件位置 | 类型 | 功能描述 | 分支逻辑 | 配置文件 |
 |-------|---------|------|---------|---------|---------|
 | intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店等） | - | `config/intent_recognition_llm_cfg.json` |
-| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, "酒店推荐"→hotel_recommend, 其他→END | - |
+| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, "酒店推荐"→hotel_recommend, "购票服务"→ticket_service, 其他→END | - |
 | scenic_recognition | `nodes/scenic_recognition_node.py` | agent | 使用多模态模型识别图片中的景点 | - | `config/scenic_recognition_llm_cfg.json` |
 | story_generation | `nodes/story_generation_node.py` | agent | 从知识库检索并生成有趣的景点故事 | - | `config/story_generation_llm_cfg.json` |
 | audio_broadcast | `nodes/audio_broadcast_node.py` | task | 将景点故事转换为语音输出 | - | - |
 | weather_service | `nodes/weather_service_node.py` | task | 查询桐庐实时天气，返回天气描述和游玩建议 | - | - |
 | restaurant_recommend | `nodes/restaurant_recommend_node.py` | agent | 从知识库检索桐庐特色餐厅，生成推荐列表 | - | `config/restaurant_recommend_llm_cfg.json` |
 | hotel_recommend | `nodes/hotel_recommend_node.py` | agent | 从知识库检索桐庐酒店/民宿，生成推荐列表 | - | `config/hotel_recommend_llm_cfg.json` |
+| ticket_service | `nodes/ticket_service_node.py` | agent | 查询景点门票价格、购票方式和优惠信息 | - | `config/ticket_service_llm_cfg.json` |
 
 **类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支) / looparray(列表循环) / loopcond(条件循环)
 
@@ -55,7 +58,7 @@
     ├─ 天气服务 → 天气查询 (weather_service) → END
     ├─ 美食推荐 → 美食推荐 (restaurant_recommend) → END
     ├─ 酒店推荐 → 酒店推荐 (hotel_recommend) → END
-    ├─ 购票服务 → END (待实现)
+    ├─ 购票服务 → 购票服务 (ticket_service) → END
     └─ 其他服务 → END
 ```
 
@@ -68,6 +71,7 @@
 - **weather_service**: Web搜索 (获取实时天气数据)
 - **restaurant_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 - **hotel_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **ticket_service**: 大语言模型 (doubao-seed-1-8-251228) + 知识库 + Web搜索
 
 ## 配置文件说明
 
@@ -110,6 +114,9 @@
 - `story_audio_url`: 故事音频URL
 - `story_audio_size`: 音频文件大小（字节）
 - `weather_description`: 天气描述
+- `restaurant_list`: 推荐餐厅列表
+- `hotel_list`: 推荐酒店列表
+- `ticket_info`: 门票信息
 - `function_response`: 其他功能的响应结果
 - `error_message`: 错误信息
 
@@ -120,10 +127,12 @@
 ✅ 实时天气查询功能
 ✅ 美食推荐功能
 ✅ 酒店推荐功能
+✅ 智能购票功能
+✅ 酒店推荐功能
 
 ### 第二阶段（待开发）
-- [ ] 智能购票节点
 - [ ] 行程规划节点
+- [ ] AI伴游功能
 
 ### 第三阶段（待开发）
 - [ ] 地图导览功能

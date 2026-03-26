@@ -20,6 +20,7 @@ from graphs.nodes.audio_broadcast_node import audio_broadcast_node
 from graphs.nodes.weather_service_node import weather_service_node
 from graphs.nodes.restaurant_recommend_node import restaurant_recommend_node
 from graphs.nodes.hotel_recommend_node import hotel_recommend_node
+from graphs.nodes.ticket_service_node import ticket_service_node
 
 
 # ==================== 条件判断函数 ====================
@@ -117,6 +118,16 @@ builder.add_node(
     }
 )
 
+# 8. 智能购票节点
+builder.add_node(
+    "ticket_service",
+    ticket_service_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/ticket_service_llm_cfg.json"
+    }
+)
+
 # 设置入口点
 builder.set_entry_point("intent_recognition")
 
@@ -128,8 +139,8 @@ builder.add_conditional_edges(
         "景点识别": "scenic_recognition",
         "天气服务": "weather_service",
         "美食推荐": "restaurant_recommend",
-        "酒店推荐": "hotel_recommend",  # 酒店推荐
-        "购票服务": END,  # 后续实现
+        "酒店推荐": "hotel_recommend",
+        "购票服务": "ticket_service",  # 购票服务
         "其他服务": END
     }
 )
@@ -147,6 +158,9 @@ builder.add_edge("restaurant_recommend", END)
 
 # 酒店推荐流程
 builder.add_edge("hotel_recommend", END)
+
+# 购票服务流程
+builder.add_edge("ticket_service", END)
 
 # 编译图
 main_graph = builder.compile()

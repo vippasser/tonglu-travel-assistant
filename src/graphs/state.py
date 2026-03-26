@@ -58,6 +58,7 @@ class GraphOutput(BaseModel):
     weather_description: str = Field(default="", description="天气描述")
     restaurant_list: List[Dict[str, Any]] = Field(default_factory=list, description="推荐餐厅列表")
     hotel_list: List[Dict[str, Any]] = Field(default_factory=list, description="推荐酒店列表")
+    ticket_info: Dict[str, Any] = Field(default_factory=dict, description="门票信息")
     function_response: str = Field(default="", description="其他功能的响应结果")
     error_message: str = Field(default="", description="错误信息")
 
@@ -150,3 +151,21 @@ class HotelRecommendOutput(BaseModel):
     """酒店推荐节点的输出"""
     hotel_list: List[Dict[str, Any]] = Field(..., description="推荐酒店列表")
     recommendation_reason: str = Field(..., description="推荐理由")
+
+
+# 8. 智能购票节点
+class TicketServiceInput(BaseModel):
+    """智能购票节点的输入"""
+    scenic_spot: str = Field(default="", description="景点名称")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class TicketServiceOutput(BaseModel):
+    """智能购票节点的输出"""
+    scenic_spot: str = Field(..., description="景点名称")
+    ticket_info: Dict[str, Any] = Field(..., description="门票信息")
+    price: str = Field(default="", description="门票价格")
+    purchase_url: str = Field(default="", description="购票链接")
+    discount_info: str = Field(default="", description="优惠信息")
+    tips: str = Field(default="", description="购票提示")
+
