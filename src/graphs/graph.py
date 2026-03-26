@@ -21,6 +21,10 @@ from graphs.nodes.weather_service_node import weather_service_node
 from graphs.nodes.restaurant_recommend_node import restaurant_recommend_node
 from graphs.nodes.hotel_recommend_node import hotel_recommend_node
 from graphs.nodes.ticket_service_node import ticket_service_node
+from graphs.nodes.trip_planning_node import trip_planning_node
+from graphs.nodes.ai_companion_node import ai_companion_node
+from graphs.nodes.scenic_map_node import scenic_map_node
+from graphs.nodes.find_restroom_node import find_restroom_node
 
 
 # ==================== 条件判断函数 ====================
@@ -42,6 +46,14 @@ def route_by_intent(state: IntentRecognitionOutput) -> str:
         return "酒店推荐"
     elif intent == "ticket":
         return "购票服务"
+    elif intent == "trip_planning":
+        return "行程规划"
+    elif intent == "ai_companion":
+        return "AI伴游"
+    elif intent == "scenic_map":
+        return "景点地图"
+    elif intent == "find_restroom":
+        return "找洗手间"
     else:
         return "其他服务"
 
@@ -128,6 +140,46 @@ builder.add_node(
     }
 )
 
+# 9. 行程规划节点
+builder.add_node(
+    "trip_planning",
+    trip_planning_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/trip_planning_llm_cfg.json"
+    }
+)
+
+# 10. AI伴游节点
+builder.add_node(
+    "ai_companion",
+    ai_companion_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/ai_companion_llm_cfg.json"
+    }
+)
+
+# 11. 景点地图节点
+builder.add_node(
+    "scenic_map",
+    scenic_map_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/scenic_map_llm_cfg.json"
+    }
+)
+
+# 12. 找洗手间节点
+builder.add_node(
+    "find_restroom",
+    find_restroom_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/find_restroom_llm_cfg.json"
+    }
+)
+
 # 设置入口点
 builder.set_entry_point("intent_recognition")
 
@@ -140,7 +192,11 @@ builder.add_conditional_edges(
         "天气服务": "weather_service",
         "美食推荐": "restaurant_recommend",
         "酒店推荐": "hotel_recommend",
-        "购票服务": "ticket_service",  # 购票服务
+        "购票服务": "ticket_service",
+        "行程规划": "trip_planning",
+        "AI伴游": "ai_companion",
+        "景点地图": "scenic_map",
+        "找洗手间": "find_restroom",
         "其他服务": END
     }
 )
@@ -161,6 +217,18 @@ builder.add_edge("hotel_recommend", END)
 
 # 购票服务流程
 builder.add_edge("ticket_service", END)
+
+# 行程规划流程
+builder.add_edge("trip_planning", END)
+
+# AI伴游流程
+builder.add_edge("ai_companion", END)
+
+# 景点地图流程
+builder.add_edge("scenic_map", END)
+
+# 找洗手间流程
+builder.add_edge("find_restroom", END)
 
 # 编译图
 main_graph = builder.compile()

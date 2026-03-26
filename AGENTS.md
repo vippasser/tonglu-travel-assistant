@@ -21,21 +21,24 @@
 ### 5. 智能购票 ✅
 用户询问门票 → AI识别景点 → 查询票价和购票方式 → 返回门票信息和优惠提示
 
-### 6. 其他功能（规划中）
-- AI伴游
-- 行程规划
-- 找洗手间
-- 攻略种草
-- 景点地图
-- 地图导览
-- 翻译助手
+### 6. 行程规划 ✅
+用户提供时间和偏好 → AI智能规划 → 生成详细行程 → 提供实用建议
+
+### 7. AI伴游 ✅
+用户提问或咨询 → AI像导游一样回答 → 语音播报回复 → 推荐相关景点
+
+### 8. 景点地图 ✅
+用户查看景点分布 → AI展示景点列表 → 提供路线建议 → 给出交通指引
+
+### 9. 找洗手间 ✅
+用户提供位置 → AI检索附近洗手间 → 返回位置列表 → 提供清晰指引
 
 ## 节点清单
 
 | 节点名 | 文件位置 | 类型 | 功能描述 | 分支逻辑 | 配置文件 |
 |-------|---------|------|---------|---------|---------|
-| intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店等） | - | `config/intent_recognition_llm_cfg.json` |
-| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, "酒店推荐"→hotel_recommend, "购票服务"→ticket_service, 其他→END | - |
+| intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店/行程规划/AI伴游/景点地图/找洗手间等） | - | `config/intent_recognition_llm_cfg.json` |
+| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, "酒店推荐"→hotel_recommend, "购票服务"→ticket_service, "行程规划"→trip_planning, "AI伴游"→ai_companion, "景点地图"→scenic_map, "找洗手间"→find_restroom, 其他→END | - |
 | scenic_recognition | `nodes/scenic_recognition_node.py` | agent | 使用多模态模型识别图片中的景点 | - | `config/scenic_recognition_llm_cfg.json` |
 | story_generation | `nodes/story_generation_node.py` | agent | 从知识库检索并生成有趣的景点故事 | - | `config/story_generation_llm_cfg.json` |
 | audio_broadcast | `nodes/audio_broadcast_node.py` | task | 将景点故事转换为语音输出 | - | - |
@@ -43,6 +46,10 @@
 | restaurant_recommend | `nodes/restaurant_recommend_node.py` | agent | 从知识库检索桐庐特色餐厅，生成推荐列表 | - | `config/restaurant_recommend_llm_cfg.json` |
 | hotel_recommend | `nodes/hotel_recommend_node.py` | agent | 从知识库检索桐庐酒店/民宿，生成推荐列表 | - | `config/hotel_recommend_llm_cfg.json` |
 | ticket_service | `nodes/ticket_service_node.py` | agent | 查询景点门票价格、购票方式和优惠信息 | - | `config/ticket_service_llm_cfg.json` |
+| trip_planning | `nodes/trip_planning_node.py` | agent | 根据用户时间和偏好智能规划桐庐旅游行程 | - | `config/trip_planning_llm_cfg.json` |
+| ai_companion | `nodes/ai_companion_node.py` | agent | 像真人导游一样陪伴游客，提供实时语音导览和问答 | - | `config/ai_companion_llm_cfg.json` |
+| scenic_map | `nodes/scenic_map_node.py` | agent | 展示桐庐景点分布，提供游玩路线建议 | - | `config/scenic_map_llm_cfg.json` |
+| find_restroom | `nodes/find_restroom_node.py` | agent | 帮助游客找到附近的洗手间位置 | - | `config/find_restroom_llm_cfg.json` |
 
 **类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支) / looparray(列表循环) / loopcond(条件循环)
 
@@ -59,6 +66,10 @@
     ├─ 美食推荐 → 美食推荐 (restaurant_recommend) → END
     ├─ 酒店推荐 → 酒店推荐 (hotel_recommend) → END
     ├─ 购票服务 → 购票服务 (ticket_service) → END
+    ├─ 行程规划 → 行程规划 (trip_planning) → END
+    ├─ AI伴游 → AI伴游 (ai_companion) → END
+    ├─ 景点地图 → 景点地图 (scenic_map) → END
+    ├─ 找洗手间 → 找洗手间 (find_restroom) → END
     └─ 其他服务 → END
 ```
 
@@ -72,6 +83,10 @@
 - **restaurant_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 - **hotel_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 - **ticket_service**: 大语言模型 (doubao-seed-1-8-251228) + 知识库 + Web搜索
+- **trip_planning**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **ai_companion**: 大语言模型 (doubao-seed-1-8-251228) + 语音合成 (TTS) + 知识库
+- **scenic_map**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **find_restroom**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 
 ## 配置文件说明
 
@@ -128,17 +143,14 @@
 ✅ 美食推荐功能
 ✅ 酒店推荐功能
 ✅ 智能购票功能
-✅ 酒店推荐功能
+✅ 行程规划功能
+✅ AI伴游功能
+✅ 景点地图功能
+✅ 找洗手间功能
 
 ### 第二阶段（待开发）
-- [ ] 行程规划节点
-- [ ] AI伴游功能
-
-### 第三阶段（待开发）
 - [ ] 地图导览功能
-- [ ] 找洗手间功能
 - [ ] 攻略种草功能
-- [ ] AI伴游功能
 - [ ] 翻译助手功能
 
 ### 第四阶段（待开发）

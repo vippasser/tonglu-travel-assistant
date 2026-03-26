@@ -169,3 +169,62 @@ class TicketServiceOutput(BaseModel):
     discount_info: str = Field(default="", description="优惠信息")
     tips: str = Field(default="", description="购票提示")
 
+
+# 9. 行程规划节点
+class TripPlanningInput(BaseModel):
+    """行程规划节点的输入"""
+    duration: str = Field(default="1天", description="行程时长（如：1天、2天1夜）")
+    preferences: str = Field(default="", description="用户偏好（如：自然风光、人文历史）")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class TripPlanningOutput(BaseModel):
+    """行程规划节点的输出"""
+    itinerary: List[Dict[str, Any]] = Field(..., description="行程安排列表")
+    summary: str = Field(..., description="行程概述")
+    tips: str = Field(default="", description="行程建议")
+
+
+# 10. AI伴游节点
+class AICompanionInput(BaseModel):
+    """AI伴游节点的输入"""
+    user_question: str = Field(default="", description="用户问题")
+    current_location: str = Field(default="", description="当前位置")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class AICompanionOutput(BaseModel):
+    """AI伴游节点的输出"""
+    response: str = Field(..., description="AI回复")
+    suggestions: List[str] = Field(default_factory=list, description="推荐内容")
+    audio_url: str = Field(default="", description="语音回复URL")
+
+
+# 11. 景点地图节点
+class ScenicMapInput(BaseModel):
+    """景点地图节点的输入"""
+    area: str = Field(default="桐庐", description="区域")
+    scenic_type: str = Field(default="", description="景点类型")
+
+
+class ScenicMapOutput(BaseModel):
+    """景点地图节点的输出"""
+    scenic_spots: List[Dict[str, Any]] = Field(..., description="景点列表")
+    map_description: str = Field(..., description="地图描述")
+    route_suggestion: str = Field(default="", description="路线建议")
+
+
+# 12. 找洗手间节点
+class FindRestroomInput(BaseModel):
+    """找洗手间节点的输入"""
+    location: str = Field(default="", description="当前位置")
+    scenic_spot: str = Field(default="", description="景点名称")
+
+
+class FindRestroomOutput(BaseModel):
+    """找洗手间节点的输出"""
+    restrooms: List[Dict[str, Any]] = Field(..., description="洗手间列表")
+    nearest: str = Field(default="", description="最近的洗手间")
+    tips: str = Field(default="", description="提示信息")
+
+
