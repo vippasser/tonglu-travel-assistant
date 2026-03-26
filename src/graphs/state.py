@@ -31,6 +31,7 @@ class GlobalState(BaseModel):
     # 其他功能相关
     function_response: str = Field(default="", description="其他功能的响应结果")
     weather_info: Dict[str, Any] = Field(default_factory=dict, description="天气信息")
+    weather_description: str = Field(default="", description="天气描述文本")
     restaurant_list: List[Dict[str, Any]] = Field(default_factory=list, description="餐厅列表")
     hotel_list: List[Dict[str, Any]] = Field(default_factory=list, description="酒店列表")
     
@@ -54,6 +55,7 @@ class GraphOutput(BaseModel):
     spot_story: str = Field(default="", description="生成的景点故事")
     story_audio_url: str = Field(default="", description="故事音频URL")
     story_audio_size: int = Field(default=0, description="音频文件大小（字节）")
+    weather_description: str = Field(default="", description="天气描述")
     function_response: str = Field(default="", description="其他功能的响应结果")
     error_message: str = Field(default="", description="错误信息")
 

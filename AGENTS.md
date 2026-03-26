@@ -6,12 +6,14 @@
 
 ## 核心功能流程
 
-### 1. 景点识别与讲解（主要功能）
+### 1. 景点识别与讲解（主要功能）✅
 用户上传景区照片 → AI识别景点 → 生成有趣的故事 → 语音播报
 
-### 2. 其他功能（规划中）
+### 2. 实时天气查询 ✅
+用户询问天气 → AI识别意图 → 搜索实时天气 → 返回天气描述和游玩建议
+
+### 3. 其他功能（规划中）
 - 智能购票
-- 天气服务
 - AI伴游
 - 行程规划
 - 找洗手间
@@ -25,10 +27,11 @@
 | 节点名 | 文件位置 | 类型 | 功能描述 | 分支逻辑 | 配置文件 |
 |-------|---------|------|---------|---------|---------|
 | intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店等） | - | `config/intent_recognition_llm_cfg.json` |
-| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, 其他→END | - |
+| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, 其他→END | - |
 | scenic_recognition | `nodes/scenic_recognition_node.py` | agent | 使用多模态模型识别图片中的景点 | - | `config/scenic_recognition_llm_cfg.json` |
 | story_generation | `nodes/story_generation_node.py` | agent | 从知识库检索并生成有趣的景点故事 | - | `config/story_generation_llm_cfg.json` |
 | audio_broadcast | `nodes/audio_broadcast_node.py` | task | 将景点故事转换为语音输出 | - | - |
+| weather_service | `nodes/weather_service_node.py` | task | 查询桐庐实时天气，返回天气描述和游玩建议 | - | - |
 
 **类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支) / looparray(列表循环) / loopcond(条件循环)
 
@@ -41,7 +44,7 @@
     ↓
 意图路由 (route_by_intent)
     ├─ 景点识别 → 景点识别 (scenic_recognition) → 故事生成 (story_generation) → 语音播报 (audio_broadcast) → END
-    ├─ 天气服务 → END (待实现)
+    ├─ 天气服务 → 天气查询 (weather_service) → END
     ├─ 美食推荐 → END (待实现)
     ├─ 酒店推荐 → END (待实现)
     ├─ 购票服务 → END (待实现)
@@ -54,6 +57,7 @@
 - **scenic_recognition**: 多模态大模型 (doubao-seed-1-6-vision-250815)
 - **story_generation**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 - **audio_broadcast**: 语音合成 (TTS - zh_female_vv_uranus_bigtts)
+- **weather_service**: Web搜索 (获取实时天气数据)
 
 ## 配置文件说明
 
@@ -95,16 +99,17 @@
 - `spot_story`: 生成的景点故事
 - `story_audio_url`: 故事音频URL
 - `story_audio_size`: 音频文件大小（字节）
+- `weather_description`: 天气描述
 - `function_response`: 其他功能的响应结果
 - `error_message`: 错误信息
 
 ## 后续开发计划
 
-### 第一阶段（已完成）
+### 第一阶段（已完成）✅
 ✅ 景点识别与语音讲解核心功能
+✅ 实时天气查询功能
 
 ### 第二阶段（待开发）
-- [ ] 天气服务节点
 - [ ] 美食推荐节点
 - [ ] 酒店推荐节点
 - [ ] 智能购票节点

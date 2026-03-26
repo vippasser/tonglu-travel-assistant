@@ -17,6 +17,7 @@ from graphs.nodes.intent_recognition_node import intent_recognition_node
 from graphs.nodes.scenic_recognition_node import scenic_recognition_node
 from graphs.nodes.story_generation_node import story_generation_node
 from graphs.nodes.audio_broadcast_node import audio_broadcast_node
+from graphs.nodes.weather_service_node import weather_service_node
 
 
 # ==================== 条件判断函数 ====================
@@ -88,6 +89,12 @@ builder.add_node(
     audio_broadcast_node
 )
 
+# 5. 天气服务节点
+builder.add_node(
+    "weather_service",
+    weather_service_node
+)
+
 # 设置入口点
 builder.set_entry_point("intent_recognition")
 
@@ -97,7 +104,7 @@ builder.add_conditional_edges(
     path=route_by_intent,
     path_map={
         "景点识别": "scenic_recognition",
-        "天气服务": END,  # 后续实现
+        "天气服务": "weather_service",  # 天气服务
         "美食推荐": END,  # 后续实现
         "酒店推荐": END,  # 后续实现
         "购票服务": END,  # 后续实现
@@ -109,6 +116,9 @@ builder.add_conditional_edges(
 builder.add_edge("scenic_recognition", "story_generation")
 builder.add_edge("story_generation", "audio_broadcast")
 builder.add_edge("audio_broadcast", END)
+
+# 天气服务流程
+builder.add_edge("weather_service", END)
 
 # 编译图
 main_graph = builder.compile()
