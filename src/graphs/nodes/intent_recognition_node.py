@@ -118,6 +118,15 @@ def intent_recognition_node(
     elif "find_restroom" in response_text.lower():
         intent = "find_restroom"
         confidence = 0.9
+    elif "map_navigation" in response_text.lower():
+        intent = "map_navigation"
+        confidence = 0.9
+    elif "travel_guide" in response_text.lower():
+        intent = "travel_guide"
+        confidence = 0.9
+    elif "translation" in response_text.lower():
+        intent = "translation"
+        confidence = 0.9
     elif "weather" in response_text.lower():
         intent = "weather"
         confidence = 0.9

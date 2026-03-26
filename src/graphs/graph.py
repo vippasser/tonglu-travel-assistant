@@ -25,6 +25,9 @@ from graphs.nodes.trip_planning_node import trip_planning_node
 from graphs.nodes.ai_companion_node import ai_companion_node
 from graphs.nodes.scenic_map_node import scenic_map_node
 from graphs.nodes.find_restroom_node import find_restroom_node
+from graphs.nodes.map_navigation_node import map_navigation_node
+from graphs.nodes.travel_guide_node import travel_guide_node
+from graphs.nodes.translation_node import translation_node
 
 
 # ==================== 条件判断函数 ====================
@@ -54,6 +57,12 @@ def route_by_intent(state: IntentRecognitionOutput) -> str:
         return "景点地图"
     elif intent == "find_restroom":
         return "找洗手间"
+    elif intent == "map_navigation":
+        return "地图导览"
+    elif intent == "travel_guide":
+        return "攻略种草"
+    elif intent == "translation":
+        return "翻译助手"
     else:
         return "其他服务"
 
@@ -180,6 +189,36 @@ builder.add_node(
     }
 )
 
+# 13. 地图导览节点
+builder.add_node(
+    "map_navigation",
+    map_navigation_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/map_navigation_llm_cfg.json"
+    }
+)
+
+# 14. 攻略种草节点
+builder.add_node(
+    "travel_guide",
+    travel_guide_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/travel_guide_llm_cfg.json"
+    }
+)
+
+# 15. 翻译助手节点
+builder.add_node(
+    "translation",
+    translation_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/translation_llm_cfg.json"
+    }
+)
+
 # 设置入口点
 builder.set_entry_point("intent_recognition")
 
@@ -197,6 +236,9 @@ builder.add_conditional_edges(
         "AI伴游": "ai_companion",
         "景点地图": "scenic_map",
         "找洗手间": "find_restroom",
+        "地图导览": "map_navigation",
+        "攻略种草": "travel_guide",
+        "翻译助手": "translation",
         "其他服务": END
     }
 )
@@ -229,6 +271,15 @@ builder.add_edge("scenic_map", END)
 
 # 找洗手间流程
 builder.add_edge("find_restroom", END)
+
+# 地图导览流程
+builder.add_edge("map_navigation", END)
+
+# 攻略种草流程
+builder.add_edge("travel_guide", END)
+
+# 翻译助手流程
+builder.add_edge("translation", END)
 
 # 编译图
 main_graph = builder.compile()

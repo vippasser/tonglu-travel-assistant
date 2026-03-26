@@ -33,12 +33,21 @@
 ### 9. 找洗手间 ✅
 用户提供位置 → AI检索附近洗手间 → 返回位置列表 → 提供清晰指引
 
+### 10. 地图导览 ✅
+用户提供起点终点 → AI规划路线 → 生成导航步骤 → 提供交通建议
+
+### 11. 攻略种草 ✅
+用户查询攻略 → AI检索知识库 → 推荐热门景点 → 提供拍照打卡点
+
+### 12. 翻译助手 ✅
+用户输入文本 → AI智能翻译 → 提供发音提示 → 说明使用场景
+
 ## 节点清单
 
 | 节点名 | 文件位置 | 类型 | 功能描述 | 分支逻辑 | 配置文件 |
 |-------|---------|------|---------|---------|---------|
-| intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店/行程规划/AI伴游/景点地图/找洗手间等） | - | `config/intent_recognition_llm_cfg.json` |
-| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, "酒店推荐"→hotel_recommend, "购票服务"→ticket_service, "行程规划"→trip_planning, "AI伴游"→ai_companion, "景点地图"→scenic_map, "找洗手间"→find_restroom, 其他→END | - |
+| intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店/行程规划/AI伴游/景点地图/找洗手间/地图导览/攻略种草/翻译助手等） | - | `config/intent_recognition_llm_cfg.json` |
+| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, "酒店推荐"→hotel_recommend, "购票服务"→ticket_service, "行程规划"→trip_planning, "AI伴游"→ai_companion, "景点地图"→scenic_map, "找洗手间"→find_restroom, "地图导览"→map_navigation, "攻略种草"→travel_guide, "翻译助手"→translation, 其他→END | - |
 | scenic_recognition | `nodes/scenic_recognition_node.py` | agent | 使用多模态模型识别图片中的景点 | - | `config/scenic_recognition_llm_cfg.json` |
 | story_generation | `nodes/story_generation_node.py` | agent | 从知识库检索并生成有趣的景点故事 | - | `config/story_generation_llm_cfg.json` |
 | audio_broadcast | `nodes/audio_broadcast_node.py` | task | 将景点故事转换为语音输出 | - | - |
@@ -50,6 +59,9 @@
 | ai_companion | `nodes/ai_companion_node.py` | agent | 像真人导游一样陪伴游客，提供实时语音导览和问答 | - | `config/ai_companion_llm_cfg.json` |
 | scenic_map | `nodes/scenic_map_node.py` | agent | 展示桐庐景点分布，提供游玩路线建议 | - | `config/scenic_map_llm_cfg.json` |
 | find_restroom | `nodes/find_restroom_node.py` | agent | 帮助游客找到附近的洗手间位置 | - | `config/find_restroom_llm_cfg.json` |
+| map_navigation | `nodes/map_navigation_node.py` | agent | 提供景点间的路线规划和导航服务 | - | `config/map_navigation_llm_cfg.json` |
+| travel_guide | `nodes/travel_guide_node.py` | agent | 提供旅游攻略、热门推荐、拍照打卡点 | - | `config/travel_guide_llm_cfg.json` |
+| translation | `nodes/translation_node.py` | agent | 提供中英日韩多语言翻译服务 | - | `config/translation_llm_cfg.json` |
 
 **类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支) / looparray(列表循环) / loopcond(条件循环)
 
@@ -70,6 +82,9 @@
     ├─ AI伴游 → AI伴游 (ai_companion) → END
     ├─ 景点地图 → 景点地图 (scenic_map) → END
     ├─ 找洗手间 → 找洗手间 (find_restroom) → END
+    ├─ 地图导览 → 地图导览 (map_navigation) → END
+    ├─ 攻略种草 → 攻略种草 (travel_guide) → END
+    ├─ 翻译助手 → 翻译助手 (translation) → END
     └─ 其他服务 → END
 ```
 
@@ -87,6 +102,9 @@
 - **ai_companion**: 大语言模型 (doubao-seed-1-8-251228) + 语音合成 (TTS) + 知识库
 - **scenic_map**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 - **find_restroom**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **map_navigation**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **travel_guide**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **translation**: 大语言模型 (doubao-seed-1-8-251228)
 
 ## 配置文件说明
 
@@ -147,13 +165,11 @@
 ✅ AI伴游功能
 ✅ 景点地图功能
 ✅ 找洗手间功能
+✅ 地图导览功能
+✅ 攻略种草功能
+✅ 翻译助手功能
 
 ### 第二阶段（待开发）
-- [ ] 地图导览功能
-- [ ] 攻略种草功能
-- [ ] 翻译助手功能
-
-### 第四阶段（待开发）
 - [ ] 游记文案生成
 - [ ] AI特效视频
 - [ ] 游历报告

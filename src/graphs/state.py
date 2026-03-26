@@ -228,3 +228,55 @@ class FindRestroomOutput(BaseModel):
     tips: str = Field(default="", description="提示信息")
 
 
+# 13. 地图导览节点
+class MapNavigationInput(BaseModel):
+    """地图导览节点的输入"""
+    start_point: str = Field(default="", description="起点位置")
+    end_point: str = Field(default="", description="终点位置")
+    navigation_type: str = Field(default="walking", description="导航类型：walking/driving")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class MapNavigationOutput(BaseModel):
+    """地图导览节点的输出"""
+    route_info: Dict[str, Any] = Field(..., description="路线信息")
+    distance: str = Field(default="", description="距离")
+    duration: str = Field(default="", description="预计时长")
+    navigation_steps: List[Dict[str, Any]] = Field(default_factory=list, description="导航步骤")
+    tips: str = Field(default="", description="导航提示")
+
+
+# 14. 攻略种草节点
+class TravelGuideInput(BaseModel):
+    """攻略种草节点的输入"""
+    scenic_spot: str = Field(default="", description="景点名称")
+    guide_type: str = Field(default="recommend", description="攻略类型：recommend/food/photo/tips")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class TravelGuideOutput(BaseModel):
+    """攻略种草节点的输出"""
+    guide_content: str = Field(..., description="攻略内容")
+    recommended_spots: List[str] = Field(default_factory=list, description="推荐景点")
+    tips: List[str] = Field(default_factory=list, description="游玩小贴士")
+    photo_spots: List[str] = Field(default_factory=list, description="拍照打卡点")
+
+
+# 15. 翻译助手节点
+class TranslationInput(BaseModel):
+    """翻译助手节点的输入"""
+    text: str = Field(default="", description="待翻译的文本")
+    source_lang: str = Field(default="zh", description="源语言：zh/en/ja/ko")
+    target_lang: str = Field(default="en", description="目标语言：zh/en/ja/ko")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class TranslationOutput(BaseModel):
+    """翻译助手节点的输出"""
+    translated_text: str = Field(..., description="翻译结果")
+    source_lang: str = Field(default="", description="源语言")
+    target_lang: str = Field(default="", description="目标语言")
+    pronunciation: str = Field(default="", description="发音提示")
+    usage_tips: str = Field(default="", description="使用场景提示")
+
+
