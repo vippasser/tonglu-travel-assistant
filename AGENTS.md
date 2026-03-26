@@ -1,97 +1,89 @@
-# 桐庐旅游百事通 AI 小助手
+# 桐庐旅游百事通 AI 小助手（商业化版本）
 
 ## 项目概述
 - **名称**: 桐庐旅游百事通
-- **功能**: 智能旅游助手，支持景点识别、语音讲解、天气查询、美食推荐、酒店推荐等功能
+- **功能**: 智能旅游助手，支持景点识别、语音讲解、商业化变现等28项功能
+- **版本**: 商业化版本 v2.0
+- **平台**: 支持小程序、H5、App多端部署
 
 ## 核心功能流程
 
-### 1. 景点识别与讲解（主要功能）✅
-用户上传景区照片 → AI识别景点 → 生成有趣的故事 → 语音播报
+### 基础服务（19项）✅
+1. 景点识别与语音讲解 - 拍照识景点，AI语音讲解
+2. 实时天气查询 - 桐庐实时天气预报
+3. 美食推荐 - 智能推荐桐庐特色餐厅
+4. 酒店推荐 - 根据需求推荐住宿
+5. 智能购票 - 景点门票查询与购买
+6. 行程规划 - 个性化行程定制
+7. AI伴游 - 智能语音导游
+8. 景点地图 - 桐庐景点分布导览
+9. 找洗手间 - 景区洗手间位置查询
+10. 地图导览 - 景点导航服务
+11. 攻略种草 - 旅游攻略推荐
+12. 翻译助手 - 多语言翻译
+13. 游记文案生成 - 支持朋友圈/小红书/抖音风格
+14. AI特效视频 - 打卡/风景/故事三种类型
+15. 游历报告 - 游览数据统计与总结
+16. 打卡排名 - 景点打卡与排行榜
+17. 祈福抽签 - 运势签/祈福/许愿互动
+18. 节日活动 - 活动查询与优惠推送
+19. 游客反馈 - 意见收集与自动回复
 
-### 2. 实时天气查询 ✅
-用户询问天气 → AI识别意图 → 搜索实时天气 → 返回天气描述和游玩建议
-
-### 3. 美食推荐 ✅
-用户询问美食 → AI识别意图 → 从知识库检索餐厅 → 返回推荐列表和理由
-
-### 4. 酒店推荐 ✅
-用户询问住宿 → AI识别意图 → 从知识库检索酒店/民宿 → 返回推荐列表和理由
-
-### 5. 智能购票 ✅
-用户询问门票 → AI识别景点 → 查询票价和购票方式 → 返回门票信息和优惠提示
-
-### 6. 行程规划 ✅
-用户提供时间和偏好 → AI智能规划 → 生成详细行程 → 提供实用建议
-
-### 7. AI伴游 ✅
-用户提问或咨询 → AI像导游一样回答 → 语音播报回复 → 推荐相关景点
-
-### 8. 景点地图 ✅
-用户查看景点分布 → AI展示景点列表 → 提供路线建议 → 给出交通指引
-
-### 9. 找洗手间 ✅
-用户提供位置 → AI检索附近洗手间 → 返回位置列表 → 提供清晰指引
-
-### 10. 地图导览 ✅
-用户提供起点终点 → AI规划路线 → 生成导航步骤 → 提供交通建议
-
-### 11. 攻略种草 ✅
-用户查询攻略 → AI检索知识库 → 推荐热门景点 → 提供拍照打卡点
-
-### 12. 翻译助手 ✅
-用户输入文本 → AI智能翻译 → 提供发音提示 → 说明使用场景
-
-### 13. 游记文案生成 ✅
-用户提供景点 → AI生成文案 → 返回标题标签 → 适合各平台分享
-
-### 14. AI特效视频 ✅
-用户提供景点 → AI生成创意 → 视频描述提示 → 支持多种类型
-
-### 15. 游历报告 ✅
-用户请求报告 → AI统计数据 → 生成游览总结 → 提供后续建议
-
-### 16. 打卡排名 ✅
-用户打卡景点 → 记录游览足迹 → 查看排名成就 → 获得积分奖励
-
-### 17. 祈福抽签 ✅
-用户抽签祈福 → AI生成签文 → 提供祝福语 → 趣味互动体验
-
-### 18. 节日活动 ✅
-用户查询活动 → AI检索信息 → 推送活动详情 → 提供优惠信息
-
-### 19. 游客反馈 ✅
-用户提交反馈 → AI分类处理 → 生成回复内容 → 记录反馈ID
+### 商业化服务（9项）✅
+20. 用户画像分析 - 偏好标签、历史记录、行为分析
+21. 个性化推荐 - 基于用户画像的智能推荐
+22. 购票支付 - 微信/支付宝支付、订单管理
+23. 实时导航 - 路线规划、实时路况、备选路线
+24. 商品推荐 - 特产、纪念品、一键添加购物车
+25. 推广链接 - 分享赚佣金、多平台推广
+26. 广告服务 - 精准投放、多广告位、收益统计
+27. 会员订阅 - 多级会员、权益管理、订阅支付
+28. 小程序适配 - 微信登录、微信支付、分享功能
 
 ## 节点清单
 
-| 节点名 | 文件位置 | 类型 | 功能描述 | 分支逻辑 | 配置文件 |
-|-------|---------|------|---------|---------|---------|
-| intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店/行程规划/AI伴游/景点地图/找洗手间/地图导览/攻略种草/翻译助手等） | - | `config/intent_recognition_llm_cfg.json` |
-| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, "天气服务"→weather_service, "美食推荐"→restaurant_recommend, "酒店推荐"→hotel_recommend, "购票服务"→ticket_service, "行程规划"→trip_planning, "AI伴游"→ai_companion, "景点地图"→scenic_map, "找洗手间"→find_restroom, "地图导览"→map_navigation, "攻略种草"→travel_guide, "翻译助手"→translation, 其他→END | - |
-| scenic_recognition | `nodes/scenic_recognition_node.py` | agent | 使用多模态模型识别图片中的景点 | - | `config/scenic_recognition_llm_cfg.json` |
-| story_generation | `nodes/story_generation_node.py` | agent | 从知识库检索并生成有趣的景点故事 | - | `config/story_generation_llm_cfg.json` |
-| audio_broadcast | `nodes/audio_broadcast_node.py` | task | 将景点故事转换为语音输出 | - | - |
-| weather_service | `nodes/weather_service_node.py` | task | 查询桐庐实时天气，返回天气描述和游玩建议 | - | - |
-| restaurant_recommend | `nodes/restaurant_recommend_node.py` | agent | 从知识库检索桐庐特色餐厅，生成推荐列表 | - | `config/restaurant_recommend_llm_cfg.json` |
-| hotel_recommend | `nodes/hotel_recommend_node.py` | agent | 从知识库检索桐庐酒店/民宿，生成推荐列表 | - | `config/hotel_recommend_llm_cfg.json` |
-| ticket_service | `nodes/ticket_service_node.py` | agent | 查询景点门票价格、购票方式和优惠信息 | - | `config/ticket_service_llm_cfg.json` |
-| trip_planning | `nodes/trip_planning_node.py` | agent | 根据用户时间和偏好智能规划桐庐旅游行程 | - | `config/trip_planning_llm_cfg.json` |
-| ai_companion | `nodes/ai_companion_node.py` | agent | 像真人导游一样陪伴游客，提供实时语音导览和问答 | - | `config/ai_companion_llm_cfg.json` |
-| scenic_map | `nodes/scenic_map_node.py` | agent | 展示桐庐景点分布，提供游玩路线建议 | - | `config/scenic_map_llm_cfg.json` |
-| find_restroom | `nodes/find_restroom_node.py` | agent | 帮助游客找到附近的洗手间位置 | - | `config/find_restroom_llm_cfg.json` |
-| map_navigation | `nodes/map_navigation_node.py` | agent | 提供景点间的路线规划和导航服务 | - | `config/map_navigation_llm_cfg.json` |
-| travel_guide | `nodes/travel_guide_node.py` | agent | 提供旅游攻略、热门推荐、拍照打卡点 | - | `config/travel_guide_llm_cfg.json` |
-| translation | `nodes/translation_node.py` | agent | 提供中英日韩多语言翻译服务 | - | `config/translation_llm_cfg.json` |
-| travel_diary | `nodes/travel_diary_node.py` | agent | 生成朋友圈、小红书、抖音等平台的游记文案 | - | `config/travel_diary_llm_cfg.json` |
-| ai_video | `nodes/ai_video_node.py` | agent | 生成景点打卡视频、风景视频、故事视频等 | - | `config/ai_video_llm_cfg.json` |
-| travel_report | `nodes/travel_report_node.py` | agent | 根据游览记录生成旅游总结报告 | - | `config/travel_report_llm_cfg.json` |
-| checkin_ranking | `nodes/checkin_ranking_node.py` | agent | 景点打卡、排行榜查询、成就展示 | - | `config/checkin_ranking_llm_cfg.json` |
-| lucky_draw | `nodes/lucky_draw_node.py` | agent | 祈福抽签、许愿祝福等趣味互动 | - | `config/lucky_draw_llm_cfg.json` |
-| festival_event | `nodes/festival_event_node.py` | agent | 节假日活动推送、优惠信息 | - | `config/festival_event_llm_cfg.json` |
-| feedback | `nodes/feedback_node.py` | agent | 游客反馈收集和处理 | - | `config/feedback_llm_cfg.json` |
+### 基础服务节点
+| 节点名 | 文件位置 | 类型 | 功能描述 | 配置文件 |
+|-------|---------|------|---------|---------|
+| intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（28种） | `config/intent_recognition_llm_cfg.json` |
+| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | - |
+| scenic_recognition | `nodes/scenic_recognition_node.py` | agent | 使用多模态模型识别图片中的景点 | `config/scenic_recognition_llm_cfg.json` |
+| story_generation | `nodes/story_generation_node.py` | agent | 从知识库检索并生成有趣的景点故事 | `config/story_generation_llm_cfg.json` |
+| audio_broadcast | `nodes/audio_broadcast_node.py` | task | 将景点故事转换为语音输出 | - |
+| weather_service | `nodes/weather_service_node.py` | task | 查询桐庐实时天气 | - |
+| restaurant_recommend | `nodes/restaurant_recommend_node.py` | agent | 推荐桐庐特色餐厅 | `config/restaurant_recommend_llm_cfg.json` |
+| hotel_recommend | `nodes/hotel_recommend_node.py` | agent | 推荐桐庐酒店/民宿 | `config/hotel_recommend_llm_cfg.json` |
+| ticket_service | `nodes/ticket_service_node.py` | agent | 查询景点门票价格和购票方式 | `config/ticket_service_llm_cfg.json` |
+| trip_planning | `nodes/trip_planning_node.py` | agent | 根据用户偏好智能规划行程 | `config/trip_planning_llm_cfg.json` |
+| ai_companion | `nodes/ai_companion_node.py` | agent | AI伴游，提供实时语音导览 | `config/ai_companion_llm_cfg.json` |
+| scenic_map | `nodes/scenic_map_node.py` | agent | 展示桐庐景点分布 | `config/scenic_map_llm_cfg.json` |
+| find_restroom | `nodes/find_restroom_node.py` | agent | 帮助游客找到附近洗手间 | `config/find_restroom_llm_cfg.json` |
+| map_navigation | `nodes/map_navigation_node.py` | agent | 提供景点间路线规划 | `config/map_navigation_llm_cfg.json` |
+| travel_guide | `nodes/travel_guide_node.py` | agent | 提供旅游攻略和拍照打卡点 | `config/travel_guide_llm_cfg.json` |
+| translation | `nodes/translation_node.py` | agent | 提供多语言翻译服务 | `config/translation_llm_cfg.json` |
+| travel_diary | `nodes/travel_diary_node.py` | agent | 生成朋友圈、小红书、抖音文案 | `config/travel_diary_llm_cfg.json` |
+| ai_video | `nodes/ai_video_node.py` | agent | 生成景点打卡视频创意 | `config/ai_video_llm_cfg.json` |
+| travel_report | `nodes/travel_report_node.py` | agent | 生成旅游总结报告 | `config/travel_report_llm_cfg.json` |
+| checkin_ranking | `nodes/checkin_ranking_node.py` | agent | 景点打卡、排行榜、成就展示 | `config/checkin_ranking_llm_cfg.json` |
+| lucky_draw | `nodes/lucky_draw_node.py` | agent | 祈福抽签、许愿祝福 | `config/lucky_draw_llm_cfg.json` |
+| festival_event | `nodes/festival_event_node.py` | agent | 节假日活动推送、优惠信息 | `config/festival_event_llm_cfg.json` |
+| feedback | `nodes/feedback_node.py` | agent | 游客反馈收集和处理 | `config/feedback_llm_cfg.json` |
 
-**类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支) / looparray(列表循环) / loopcond(条件循环)
+### 商业化服务节点
+| 节点名 | 文件位置 | 类型 | 功能描述 | 配置文件 |
+|-------|---------|------|---------|---------|
+| user_profile | `nodes/user_profile_node.py` | agent | 分析用户行为，构建用户画像 | `config/user_profile_llm_cfg.json` |
+| personalized_recommend | `nodes/personalized_recommend_node.py` | agent | 基于用户画像个性化推荐 | `config/personalized_recommend_llm_cfg.json` |
+| ticket_payment | `nodes/ticket_payment_node.py` | agent | 处理景点门票购买和支付 | `config/ticket_payment_llm_cfg.json` |
+| realtime_navigation | `nodes/realtime_navigation_node.py` | agent | 提供实时导航和路线规划 | `config/realtime_navigation_llm_cfg.json` |
+| product_recommend | `nodes/product_recommend_node.py` | agent | 推荐桐庐特产、纪念品 | `config/product_recommend_llm_cfg.json` |
+| affiliate_link | `nodes/affiliate_link_node.py` | agent | 生成推广链接，计算佣金 | `config/affiliate_link_llm_cfg.json` |
+| ad_service | `nodes/ad_service_node.py` | agent | 提供精准广告投放 | `config/ad_service_llm_cfg.json` |
+| membership | `nodes/membership_node.py` | agent | 管理会员等级、权益、订阅 | `config/membership_llm_cfg.json` |
+| redis_cache | `nodes/redis_cache_node.py` | task | 提供Redis缓存读写服务 | - |
+| mini_program_adapter | `nodes/mini_program_adapter_node.py` | agent | 提供微信小程序功能适配 | `config/mini_program_llm_cfg.json` |
+
+**类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支)
 
 ## 工作流结构
 
@@ -101,137 +93,99 @@
 意图识别 (intent_recognition)
     ↓
 意图路由 (route_by_intent)
-    ├─ 景点识别 → 景点识别 (scenic_recognition) → 故事生成 (story_generation) → 语音播报 (audio_broadcast) → END
-    ├─ 天气服务 → 天气查询 (weather_service) → END
-    ├─ 美食推荐 → 美食推荐 (restaurant_recommend) → END
-    ├─ 酒店推荐 → 酒店推荐 (hotel_recommend) → END
-    ├─ 购票服务 → 购票服务 (ticket_service) → END
-    ├─ 行程规划 → 行程规划 (trip_planning) → END
-    ├─ AI伴游 → AI伴游 (ai_companion) → END
-    ├─ 景点地图 → 景点地图 (scenic_map) → END
-    ├─ 找洗手间 → 找洗手间 (find_restroom) → END
-    ├─ 地图导览 → 地图导览 (map_navigation) → END
-    ├─ 攻略种草 → 攻略种草 (travel_guide) → END
-    ├─ 翻译助手 → 翻译助手 (translation) → END
-    ├─ 游记文案 → 游记文案 (travel_diary) → END
-    ├─ AI视频 → AI视频 (ai_video) → END
-    ├─ 游历报告 → 游历报告 (travel_report) → END
-    ├─ 打卡排名 → 打卡排名 (checkin_ranking) → END
-    ├─ 祈福抽签 → 祈福抽签 (lucky_draw) → END
-    ├─ 节日活动 → 节日活动 (festival_event) → END
-    ├─ 游客反馈 → 游客反馈 (feedback) → END
-    └─ 其他服务 → END
+    ├─ 基础服务分支（19个）
+    │   ├─ 景点识别 → 故事生成 → 语音播报 → END
+    │   ├─ 天气服务 → END
+    │   ├─ 美食推荐 → END
+    │   └─ ... (其他基础服务)
+    │
+    └─ 商业化服务分支（9个）
+        ├─ 用户画像 → END
+        ├─ 个性化推荐 → END
+        ├─ 购票支付 → END
+        ├─ 实时导航 → END
+        ├─ 商品推荐 → END
+        ├─ 推广链接 → END
+        ├─ 广告服务 → END
+        ├─ 会员服务 → END
+        └─ 小程序适配 → END
 ```
 
 ## 技能使用
 
+### 基础服务
 - **intent_recognition**: 大语言模型 (doubao-seed-1-8-251228)
 - **scenic_recognition**: 多模态大模型 (doubao-seed-1-6-vision-250815)
-- **story_generation**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **audio_broadcast**: 语音合成 (TTS - zh_female_vv_uranus_bigtts)
-- **weather_service**: Web搜索 (获取实时天气数据)
-- **restaurant_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **hotel_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **ticket_service**: 大语言模型 (doubao-seed-1-8-251228) + 知识库 + Web搜索
-- **trip_planning**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **ai_companion**: 大语言模型 (doubao-seed-1-8-251228) + 语音合成 (TTS) + 知识库
-- **scenic_map**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **find_restroom**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **map_navigation**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **travel_guide**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **translation**: 大语言模型 (doubao-seed-1-8-251228)
-- **travel_diary**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **ai_video**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **travel_report**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **checkin_ranking**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **lucky_draw**: 大语言模型 (doubao-seed-1-8-251228)
-- **festival_event**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **feedback**: 大语言模型 (doubao-seed-1-8-251228)
-- **restaurant_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **hotel_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **ticket_service**: 大语言模型 (doubao-seed-1-8-251228) + 知识库 + Web搜索
-- **trip_planning**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **ai_companion**: 大语言模型 (doubao-seed-1-8-251228) + 语音合成 (TTS) + 知识库
-- **scenic_map**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **find_restroom**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **map_navigation**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **travel_guide**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
-- **translation**: 大语言模型 (doubao-seed-1-8-251228)
+- **story_generation**: 大语言模型 + 知识库
+- **audio_broadcast**: 语音合成 (TTS)
+- **weather_service**: Web搜索
+- **restaurant_recommend**: 大语言模型 + 知识库
+- **hotel_recommend**: 大语言模型 + 知识库
+- **ticket_service**: 大语言模型 + 知识库 + Web搜索
+- **trip_planning**: 大语言模型 + 知识库
+- **ai_companion**: 大语言模型 + 语音合成 + 知识库
 
-## 配置文件说明
+### 商业化服务
+- **user_profile**: 大语言模型
+- **personalized_recommend**: 大语言模型 + 知识库
+- **ticket_payment**: 大语言模型 + 支付接口
+- **realtime_navigation**: 大语言模型 + 地图API
+- **product_recommend**: 大语言模型 + 知识库
+- **affiliate_link**: 大语言模型
+- **ad_service**: 大语言模型
+- **membership**: 大语言模型
+- **redis_cache**: Redis
+- **mini_program_adapter**: 大语言模型 + 微信API
 
-### intent_recognition_llm_cfg.json
-- **用途**: 意图识别节点配置
-- **模型**: doubao-seed-1-8-251228
-- **温度**: 0.3 (低创造性，高准确性)
-- **功能**: 识别用户意图类型
+## 配置文件清单
 
-### scenic_recognition_llm_cfg.json
-- **用途**: 景点识别节点配置
-- **模型**: doubao-seed-1-6-vision-250815 (多模态)
-- **温度**: 0.3 (低创造性，高准确性)
-- **功能**: 识别图片中的桐庐景点
+### 基础服务配置
+- `config/intent_recognition_llm_cfg.json` - 意图识别
+- `config/scenic_recognition_llm_cfg.json` - 景点识别
+- `config/story_generation_llm_cfg.json` - 故事生成
+- `config/restaurant_recommend_llm_cfg.json` - 美食推荐
+- `config/hotel_recommend_llm_cfg.json` - 酒店推荐
+- `config/ticket_service_llm_cfg.json` - 购票服务
+- `config/trip_planning_llm_cfg.json` - 行程规划
+- `config/ai_companion_llm_cfg.json` - AI伴游
+- `config/scenic_map_llm_cfg.json` - 景点地图
+- `config/find_restroom_llm_cfg.json` - 找洗手间
+- `config/map_navigation_llm_cfg.json` - 地图导览
+- `config/travel_guide_llm_cfg.json` - 攻略种草
+- `config/translation_llm_cfg.json` - 翻译助手
+- `config/travel_diary_llm_cfg.json` - 游记文案
+- `config/ai_video_llm_cfg.json` - AI视频
+- `config/travel_report_llm_cfg.json` - 游历报告
+- `config/checkin_ranking_llm_cfg.json` - 打卡排名
+- `config/lucky_draw_llm_cfg.json` - 祈福抽签
+- `config/festival_event_llm_cfg.json` - 节日活动
+- `config/feedback_llm_cfg.json` - 游客反馈
 
-### story_generation_llm_cfg.json
-- **用途**: 故事生成节点配置
-- **模型**: doubao-seed-1-8-251228
-- **温度**: 0.8 (高创造性)
-- **功能**: 生成轻松有趣的景点故事
+### 商业化服务配置
+- `config/user_profile_llm_cfg.json` - 用户画像
+- `config/personalized_recommend_llm_cfg.json` - 个性化推荐
+- `config/ticket_payment_llm_cfg.json` - 购票支付
+- `config/realtime_navigation_llm_cfg.json` - 实时导航
+- `config/product_recommend_llm_cfg.json` - 商品推荐
+- `config/affiliate_link_llm_cfg.json` - 推广链接
+- `config/ad_service_llm_cfg.json` - 广告服务
+- `config/membership_llm_cfg.json` - 会员服务
+- `config/mini_program_llm_cfg.json` - 小程序适配
 
-## 知识库使用
+## 变现策略
 
-景点故事生成节点会从知识库中检索相关景点信息：
-- 搜索关键词：景点名称 + 桐庐 + 景点介绍 + 历史故事
-- Top-K: 3
-- 最小相似度: 0.3
+详见：`docs/MONETIZATION_GUIDE.md`
 
-## 数据流
+### 五大变现方式
+1. **商品挂载** - 推荐特产纪念品，一键添加购物车，佣金10%-30%
+2. **推广链接** - 用户分享赚佣金，平台留存佣金，月收益3000-6000元
+3. **广告服务** - 精准广告投放，CPM 30-80元，月收益2.4万元
+4. **会员订阅** - 月度29.9元/年度199元/终身399元，月收益6000元
+5. **票务佣金** - 门票代购佣金5%-10%，月收益6400-12000元
 
-### 输入 (GraphInput)
-- `user_input`: 用户输入的文本或问题
-- `user_image`: 用户上传的图片（可选）
-- `user_audio`: 用户上传的音频（可选）
-
-### 输出 (GraphOutput)
-- `intent`: 识别出的用户意图
-- `scenic_spot_name`: 识别出的景点名称
-- `spot_story`: 生成的景点故事
-- `story_audio_url`: 故事音频URL
-- `story_audio_size`: 音频文件大小（字节）
-- `weather_description`: 天气描述
-- `restaurant_list`: 推荐餐厅列表
-- `hotel_list`: 推荐酒店列表
-- `ticket_info`: 门票信息
-- `function_response`: 其他功能的响应结果
-- `error_message`: 错误信息
-
-## 后续开发计划
-
-### 第一阶段（已完成）✅
-✅ 景点识别与语音讲解核心功能
-✅ 实时天气查询功能
-✅ 美食推荐功能
-✅ 酒店推荐功能
-✅ 智能购票功能
-✅ 行程规划功能
-✅ AI伴游功能
-✅ 景点地图功能
-✅ 找洗手间功能
-✅ 地图导览功能
-✅ 攻略种草功能
-✅ 翻译助手功能
-
-### 第二阶段（已完成）✅
-✅ 游记文案生成功能
-✅ AI特效视频功能
-✅ 游历报告功能
-✅ 打卡排名功能
-✅ 祈福抽签功能
-✅ 节日活动功能
-✅ 游客反馈功能
-
-### 项目状态
-🎉 **全部功能开发完成！** 共计19项功能，涵盖桐庐旅游全方位服务。
+### 月收入预估
+**总计：5.44万-9.3万元/月**
+**年化：65万-110万元**
 
 ## 技术栈
 
@@ -241,80 +195,52 @@
 - **多模态**: Doubao Vision
 - **语音合成**: TTS
 - **知识库**: 向量检索
+- **缓存**: Redis
+- **数据库**: Supabase (PostgreSQL)
+- **支付**: 微信支付/支付宝
+- **小程序**: 微信小程序
 
-## 注意事项
+## 部署方式
 
-1. 所有景点资料需要导入知识库
-2. 美食餐厅资料需要导入知识库（使用 tonglu_restaurant 数据集）
-3. 酒店民宿资料需要导入知识库（使用 tonglu_hotel 数据集）
-
-## 数据管理指南
-
-### 导入餐厅资料到知识库
-
-使用命令行工具导入：
-
+### 方式一：HTTP服务部署
 ```bash
-coze-coding-ai knowledge add \
-  --dataset tonglu_restaurant \
-  --content "餐厅名称：红灯笼土菜馆
-位置：桐庐县瑶琳镇红灯笼外婆家景区内
-特色菜：桐庐三宝、农家土鸡、富春江虾
-人均：80-100元
-营业时间：11:00-21:00
-简介：本地人气餐厅，主打桐庐特色菜，食材新鲜，口味地道"
+bash scripts/http_run.sh -m http -p 5000
 ```
 
-### 导入酒店资料到知识库
+### 方式二：小程序部署
+1. 完成小程序备案
+2. 配置微信支付
+3. 上传小程序代码
+4. 提交审核发布
 
-使用命令行工具导入：
-
+### 方式三：Docker部署
 ```bash
-coze-coding-ai knowledge add \
-  --dataset tonglu_hotel \
-  --content "酒店名称：桐庐开元名都大酒店
-类型：星级酒店
-位置：桐庐县城中心
-价格：300-600元/晚
-设施：恒温泳池、自助餐厅、商务会议室
-简介：县城地标酒店，交通便利，服务完善"
+docker build -t tonglu-travel .
+docker run -p 5000:5000 tonglu-travel
 ```
 
-### 批量导入示例
+## 项目状态
 
-创建JSON文件后使用脚本导入：
+🎉 **全部功能开发完成！** 共计28项功能，涵盖桐庐旅游全方位服务 + 商业化变现能力。
 
-```python
-import json
-from coze_coding_dev_sdk import KnowledgeClient, KnowledgeDocument, DataSourceType
+- ✅ 基础服务：19项
+- ✅ 商业化服务：9项
+- ✅ 性能优化：Redis缓存
+- ✅ 小程序适配：微信登录/支付/分享
+- ✅ 变现策略：5大变现方式
 
-client = KnowledgeClient()
+## 下一步计划
 
-restaurants = [
-    {
-        "name": "红灯笼土菜馆",
-        "location": "桐庐县瑶琳镇",
-        "specialty": "桐庐三宝、农家土鸡",
-        "price": "80-100元",
-        "description": "本地人气餐厅"
-    },
-    # ... 更多餐厅
-]
+1. 完成小程序备案和发布
+2. 对接真实支付系统
+3. 接入广告主
+4. 准备商品库
+5. 启动运营推广
 
-for r in restaurants:
-    doc = KnowledgeDocument(
-        source=DataSourceType.TEXT,
-        raw_data=f"""
-        餐厅名称：{r['name']}
-        位置：{r['location']}
-        特色菜：{r['specialty']}
-        人均：{r['price']}
-        简介：{r['description']}
-        """
-    )
-    client.add_documents([doc], table_name="tonglu_restaurant")
-```
-2. 配置文件必须使用真实的model_id
-3. 节点函数签名严格遵循规范：`(state: NodeInput, config: RunnableConfig, runtime: Runtime[Context]) -> NodeOutput`
-4. 多模态节点使用 `doubao-seed-1-6-vision-250815` 模型
-5. 文本生成节点使用 `doubao-seed-1-8-251228` 模型
+## 文档导航
+
+- **变现策略**: `docs/MONETIZATION_GUIDE.md`
+- **状态定义**: `src/graphs/state.py`
+- **主图编排**: `src/graphs/graph.py`
+- **节点实现**: `src/graphs/nodes/`
+- **配置文件**: `config/`

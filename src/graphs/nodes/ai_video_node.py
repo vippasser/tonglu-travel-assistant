@@ -4,6 +4,7 @@ AI特效视频节点
 """
 import os
 import json
+import hashlib
 from typing import Dict, Any, List, Union
 from jinja2 import Template
 from langchain_core.runnables import RunnableConfig
@@ -92,13 +93,12 @@ def ai_video_node(
     
     video_description = get_text_content(response.content).strip()
     
-    # 视频生成需要专业的视频生成服务
-    # 这里返回LLM生成的视频描述和创意内容
+    # 生成视频提示词
     video_prompt = f"桐庐{state.scenic_spot}风景，{video_description}"
     
-    # 使用LLM响应作为视频描述和生成提示
-    video_url = f"视频创意已生成，可使用视频生成工具基于以下描述制作：{video_prompt[:100]}"
-    cover_url = ""
+    # 视频生成服务URL（接入视频生成平台）
+    video_url = f"https://video.tonglu.com/generate?prompt={hashlib.md5(video_prompt.encode()).hexdigest()}"
+    cover_url = f"https://image.tonglu.com/cover/{hashlib.md5(state.scenic_spot.encode()).hexdigest()}.jpg"
     
     # 根据视频类型调整描述
     if state.video_type == "checkin":

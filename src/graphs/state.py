@@ -1,5 +1,5 @@
 """
-桐庐旅游百事通 - 状态定义
+桐庐旅游百事通 - 状态定义（含商业化功能）
 """
 from typing import Optional, List, Dict, Any
 from pydantic import BaseModel, Field
@@ -13,6 +13,10 @@ class GlobalState(BaseModel):
     user_input: str = Field(default="", description="用户输入的文本或问题")
     user_image: Optional[File] = Field(default=None, description="用户上传的图片")
     user_audio: Optional[File] = Field(default=None, description="用户上传的音频")
+    
+    # 用户信息
+    user_id: str = Field(default="", description="用户ID")
+    user_profile: Dict[str, Any] = Field(default_factory=dict, description="用户画像数据")
     
     # 意图识别相关
     intent: str = Field(default="", description="识别出的用户意图")
@@ -35,6 +39,17 @@ class GlobalState(BaseModel):
     restaurant_list: List[Dict[str, Any]] = Field(default_factory=list, description="餐厅列表")
     hotel_list: List[Dict[str, Any]] = Field(default_factory=list, description="酒店列表")
     
+    # 商业化相关
+    product_list: List[Dict[str, Any]] = Field(default_factory=list, description="商品列表")
+    order_info: Dict[str, Any] = Field(default_factory=dict, description="订单信息")
+    affiliate_link: str = Field(default="", description="推广链接")
+    ad_info: Dict[str, Any] = Field(default_factory=dict, description="广告信息")
+    membership_info: Dict[str, Any] = Field(default_factory=dict, description="会员信息")
+    
+    # 缓存相关
+    cache_hit: bool = Field(default=False, description="是否命中缓存")
+    cache_key: str = Field(default="", description="缓存键")
+    
     # 错误处理
     error_message: str = Field(default="", description="错误信息")
 
@@ -44,6 +59,7 @@ class GlobalState(BaseModel):
 class GraphInput(BaseModel):
     """工作流的输入"""
     user_input: str = Field(default="", description="用户输入的文本或问题")
+    user_id: str = Field(default="", description="用户ID（可选）")
     user_image: Optional[File] = Field(default=None, description="用户上传的图片")
     user_audio: Optional[File] = Field(default=None, description="用户上传的音频")
 
@@ -59,6 +75,8 @@ class GraphOutput(BaseModel):
     restaurant_list: List[Dict[str, Any]] = Field(default_factory=list, description="推荐餐厅列表")
     hotel_list: List[Dict[str, Any]] = Field(default_factory=list, description="推荐酒店列表")
     ticket_info: Dict[str, Any] = Field(default_factory=dict, description="门票信息")
+    product_list: List[Dict[str, Any]] = Field(default_factory=list, description="推荐商品列表")
+    ad_info: Dict[str, Any] = Field(default_factory=dict, description="广告信息")
     function_response: str = Field(default="", description="其他功能的响应结果")
     error_message: str = Field(default="", description="错误信息")
 
@@ -74,7 +92,7 @@ class IntentRecognitionInput(BaseModel):
 
 class IntentRecognitionOutput(BaseModel):
     """意图识别节点的输出"""
-    intent: str = Field(..., description="识别出的用户意图：scenic_recognition（景点识别）、weather（天气）、restaurant（美食）、hotel（酒店）、ticket（购票）、other（其他）")
+    intent: str = Field(..., description="识别出的用户意图")
     confidence: float = Field(..., description="意图识别置信度 0-1")
 
 
@@ -130,7 +148,7 @@ class WeatherServiceOutput(BaseModel):
 # 6. 美食推荐节点
 class RestaurantRecommendInput(BaseModel):
     """美食推荐节点的输入"""
-    user_preference: str = Field(default="", description="用户偏好（如：特色菜、价格区间等）")
+    user_preference: str = Field(default="", description="用户偏好")
     location: str = Field(default="桐庐", description="位置")
 
 
@@ -143,7 +161,7 @@ class RestaurantRecommendOutput(BaseModel):
 # 7. 酒店推荐节点
 class HotelRecommendInput(BaseModel):
     """酒店推荐节点的输入"""
-    user_preference: str = Field(default="", description="用户偏好（如：价格区间、房型等）")
+    user_preference: str = Field(default="", description="用户偏好")
     location: str = Field(default="桐庐", description="位置")
 
 
@@ -173,8 +191,8 @@ class TicketServiceOutput(BaseModel):
 # 9. 行程规划节点
 class TripPlanningInput(BaseModel):
     """行程规划节点的输入"""
-    duration: str = Field(default="1天", description="行程时长（如：1天、2天1夜）")
-    preferences: str = Field(default="", description="用户偏好（如：自然风光、人文历史）")
+    duration: str = Field(default="1天", description="行程时长")
+    preferences: str = Field(default="", description="用户偏好")
     user_input: str = Field(default="", description="用户输入")
 
 
@@ -294,7 +312,6 @@ class TravelDiaryOutput(BaseModel):
     diary_content: str = Field(..., description="生成的游记文案")
     title: str = Field(default="", description="文案标题")
     tags: List[str] = Field(default_factory=list, description="标签列表")
-    emojis: str = Field(default="", description="表情符号")
 
 
 # 17. AI特效视频节点
@@ -396,3 +413,175 @@ class FeedbackOutput(BaseModel):
     thanks_message: str = Field(default="", description="感谢语")
 
 
+# ==================== 商业化功能节点定义 ====================
+
+# 23. 用户画像节点
+class UserProfileInput(BaseModel):
+    """用户画像节点的输入"""
+    user_id: str = Field(..., description="用户ID")
+    user_input: str = Field(default="", description="用户输入")
+    behavior_data: Dict[str, Any] = Field(default_factory=dict, description="行为数据")
+
+
+class UserProfileOutput(BaseModel):
+    """用户画像节点的输出"""
+    user_profile: Dict[str, Any] = Field(..., description="用户画像数据")
+    preference_tags: List[str] = Field(default_factory=list, description="偏好标签")
+    travel_history: List[str] = Field(default_factory=list, description="旅游历史")
+    recommendation_score: Dict[str, float] = Field(default_factory=dict, description="推荐分数")
+
+
+# 24. 个性化推荐节点
+class PersonalizedRecommendInput(BaseModel):
+    """个性化推荐节点的输入"""
+    user_id: str = Field(..., description="用户ID")
+    user_profile: Dict[str, Any] = Field(default_factory=dict, description="用户画像")
+    recommend_type: str = Field(default="scenic", description="推荐类型：scenic/restaurant/hotel/product")
+    location: str = Field(default="桐庐", description="位置")
+
+
+class PersonalizedRecommendOutput(BaseModel):
+    """个性化推荐节点的输出"""
+    recommendations: List[Dict[str, Any]] = Field(..., description="推荐列表")
+    reason: str = Field(..., description="推荐理由")
+    match_score: float = Field(default=0.0, description="匹配分数")
+
+
+# 25. 购票支付节点
+class TicketPaymentInput(BaseModel):
+    """购票支付节点的输入"""
+    user_id: str = Field(default="", description="用户ID")
+    scenic_spot: str = Field(default="", description="景点名称")
+    ticket_type: str = Field(default="adult", description="票型：adult/student/senior")
+    quantity: int = Field(default=1, description="购票数量")
+    payment_method: str = Field(default="wechat", description="支付方式：wechat/alipay")
+
+
+class TicketPaymentOutput(BaseModel):
+    """购票支付节点的输出"""
+    order_id: str = Field(..., description="订单ID")
+    payment_url: str = Field(..., description="支付链接")
+    qr_code: str = Field(default="", description="支付二维码")
+    amount: float = Field(..., description="支付金额")
+    discount_applied: str = Field(default="", description="应用的优惠")
+    status: str = Field(..., description="订单状态")
+
+
+# 26. 实时导航节点
+class RealtimeNavigationInput(BaseModel):
+    """实时导航节点的输入"""
+    start_point: str = Field(default="", description="起点位置")
+    end_point: str = Field(default="", description="终点位置")
+    navigation_type: str = Field(default="walking", description="导航类型：walking/driving/transit")
+    user_location: Dict[str, float] = Field(default_factory=dict, description="用户实时位置")
+
+
+class RealtimeNavigationOutput(BaseModel):
+    """实时导航节点的输出"""
+    route_info: Dict[str, Any] = Field(..., description="路线信息")
+    distance: str = Field(..., description="距离")
+    duration: str = Field(..., description="预计时长")
+    navigation_steps: List[Dict[str, Any]] = Field(..., description="导航步骤")
+    realtime_status: str = Field(default="", description="实时路况")
+    alternative_routes: List[Dict[str, Any]] = Field(default_factory=list, description="备选路线")
+
+
+# 27. 商品推荐节点
+class ProductRecommendInput(BaseModel):
+    """商品推荐节点的输入"""
+    user_id: str = Field(default="", description="用户ID")
+    scenic_spot: str = Field(default="", description="景点名称")
+    product_type: str = Field(default="all", description="商品类型：all/souvenir/food/ticket/package")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class ProductRecommendOutput(BaseModel):
+    """商品推荐节点的输出"""
+    products: List[Dict[str, Any]] = Field(..., description="商品列表")
+    category: str = Field(default="", description="商品分类")
+    promotion_info: str = Field(default="", description="促销信息")
+    one_click_add: bool = Field(default=True, description="是否支持一键添加")
+
+
+# 28. 推广链接节点
+class AffiliateLinkInput(BaseModel):
+    """推广链接节点的输入"""
+    user_id: str = Field(default="", description="用户ID")
+    product_id: str = Field(default="", description="商品ID")
+    platform: str = Field(default="wechat", description="推广平台：wechat/weibo/douyin")
+    commission_rate: float = Field(default=0.1, description="佣金比例")
+
+
+class AffiliateLinkOutput(BaseModel):
+    """推广链接节点的输出"""
+    affiliate_link: str = Field(..., description="推广链接")
+    short_link: str = Field(default="", description="短链接")
+    qr_code: str = Field(default="", description="推广二维码")
+    commission_amount: float = Field(default=0.0, description="预计佣金")
+    share_text: str = Field(default="", description="分享文案")
+
+
+# 29. 广告服务节点
+class AdServiceInput(BaseModel):
+    """广告服务节点的输入"""
+    user_id: str = Field(default="", description="用户ID")
+    ad_position: str = Field(default="banner", description="广告位：banner/popup/feed/recommend")
+    user_profile: Dict[str, Any] = Field(default_factory=dict, description="用户画像")
+    location: str = Field(default="桐庐", description="位置")
+
+
+class AdServiceOutput(BaseModel):
+    """广告服务节点的输出"""
+    ads: List[Dict[str, Any]] = Field(..., description="广告列表")
+    ad_type: str = Field(default="", description="广告类型")
+    click_url: str = Field(default="", description="点击链接")
+    revenue: float = Field(default=0.0, description="广告收益")
+
+
+# 30. 会员服务节点
+class MembershipInput(BaseModel):
+    """会员服务节点的输入"""
+    user_id: str = Field(..., description="用户ID")
+    action: str = Field(default="query", description="操作：query/upgrade/renew/benefits")
+    membership_type: str = Field(default="monthly", description="会员类型：monthly/yearly/lifetime")
+
+
+class MembershipOutput(BaseModel):
+    """会员服务节点的输出"""
+    membership_info: Dict[str, Any] = Field(..., description="会员信息")
+    benefits: List[str] = Field(default_factory=list, description="会员权益")
+    upgrade_options: List[Dict[str, Any]] = Field(default_factory=list, description="升级选项")
+    payment_url: str = Field(default="", description="支付链接")
+
+
+# 31. Redis缓存节点
+class RedisCacheInput(BaseModel):
+    """Redis缓存节点的输入"""
+    cache_key: str = Field(..., description="缓存键")
+    cache_value: Dict[str, Any] = Field(default_factory=dict, description="缓存值")
+    action: str = Field(default="get", description="操作：get/set/delete")
+    expire_time: int = Field(default=3600, description="过期时间（秒）")
+
+
+class RedisCacheOutput(BaseModel):
+    """Redis缓存节点的输出"""
+    cache_hit: bool = Field(..., description="是否命中缓存")
+    cache_value: Dict[str, Any] = Field(default_factory=dict, description="缓存值")
+    message: str = Field(default="", description="操作结果")
+
+
+# 32. 小程序适配节点
+class MiniProgramAdapterInput(BaseModel):
+    """小程序适配节点的输入"""
+    action: str = Field(default="login", description="操作：login/pay/share/getPhoneNumber")
+    user_data: Dict[str, Any] = Field(default_factory=dict, description="用户数据")
+    code: str = Field(default="", description="微信登录code")
+
+
+class MiniProgramAdapterOutput(BaseModel):
+    """小程序适配节点的输出"""
+    openid: str = Field(default="", description="用户openid")
+    session_key: str = Field(default="", description="会话密钥")
+    payment_params: Dict[str, Any] = Field(default_factory=dict, description="支付参数")
+    share_info: Dict[str, Any] = Field(default_factory=dict, description="分享信息")
+    message: str = Field(default="", description="操作结果")

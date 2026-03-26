@@ -36,6 +36,18 @@ from graphs.nodes.lucky_draw_node import lucky_draw_node
 from graphs.nodes.festival_event_node import festival_event_node
 from graphs.nodes.feedback_node import feedback_node
 
+# 商业化功能节点
+from graphs.nodes.user_profile_node import user_profile_node
+from graphs.nodes.personalized_recommend_node import personalized_recommend_node
+from graphs.nodes.ticket_payment_node import ticket_payment_node
+from graphs.nodes.realtime_navigation_node import realtime_navigation_node
+from graphs.nodes.product_recommend_node import product_recommend_node
+from graphs.nodes.affiliate_link_node import affiliate_link_node
+from graphs.nodes.ad_service_node import ad_service_node
+from graphs.nodes.membership_node import membership_node
+from graphs.nodes.redis_cache_node import redis_cache_node
+from graphs.nodes.mini_program_adapter_node import mini_program_adapter_node
+
 
 # ==================== 条件判断函数 ====================
 
@@ -84,6 +96,25 @@ def route_by_intent(state: IntentRecognitionOutput) -> str:
         return "节日活动"
     elif intent == "feedback":
         return "游客反馈"
+    # 商业化服务意图
+    elif intent == "user_profile":
+        return "用户画像"
+    elif intent == "personalized_recommend":
+        return "个性化推荐"
+    elif intent == "ticket_payment":
+        return "购票支付"
+    elif intent == "realtime_navigation":
+        return "实时导航"
+    elif intent == "product_recommend":
+        return "商品推荐"
+    elif intent == "affiliate_link":
+        return "推广链接"
+    elif intent == "ad_service":
+        return "广告服务"
+    elif intent == "membership":
+        return "会员服务"
+    elif intent == "mini_program":
+        return "小程序适配"
     else:
         return "其他服务"
 
@@ -310,6 +341,104 @@ builder.add_node(
     }
 )
 
+# ==================== 商业化功能节点 ====================
+
+# 23. 用户画像节点
+builder.add_node(
+    "user_profile",
+    user_profile_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/user_profile_llm_cfg.json"
+    }
+)
+
+# 24. 个性化推荐节点
+builder.add_node(
+    "personalized_recommend",
+    personalized_recommend_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/personalized_recommend_llm_cfg.json"
+    }
+)
+
+# 25. 购票支付节点
+builder.add_node(
+    "ticket_payment",
+    ticket_payment_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/ticket_payment_llm_cfg.json"
+    }
+)
+
+# 26. 实时导航节点
+builder.add_node(
+    "realtime_navigation",
+    realtime_navigation_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/realtime_navigation_llm_cfg.json"
+    }
+)
+
+# 27. 商品推荐节点
+builder.add_node(
+    "product_recommend",
+    product_recommend_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/product_recommend_llm_cfg.json"
+    }
+)
+
+# 28. 推广链接节点
+builder.add_node(
+    "affiliate_link",
+    affiliate_link_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/affiliate_link_llm_cfg.json"
+    }
+)
+
+# 29. 广告服务节点
+builder.add_node(
+    "ad_service",
+    ad_service_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/ad_service_llm_cfg.json"
+    }
+)
+
+# 30. 会员服务节点
+builder.add_node(
+    "membership",
+    membership_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/membership_llm_cfg.json"
+    }
+)
+
+# 31. Redis缓存节点
+builder.add_node(
+    "redis_cache",
+    redis_cache_node
+)
+
+# 32. 小程序适配节点
+builder.add_node(
+    "mini_program_adapter",
+    mini_program_adapter_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/mini_program_llm_cfg.json"
+    }
+)
+
 # 设置入口点
 builder.set_entry_point("intent_recognition")
 
@@ -337,6 +466,16 @@ builder.add_conditional_edges(
         "祈福抽签": "lucky_draw",
         "节日活动": "festival_event",
         "游客反馈": "feedback",
+        # 商业化服务路由
+        "用户画像": "user_profile",
+        "个性化推荐": "personalized_recommend",
+        "购票支付": "ticket_payment",
+        "实时导航": "realtime_navigation",
+        "商品推荐": "product_recommend",
+        "推广链接": "affiliate_link",
+        "广告服务": "ad_service",
+        "会员服务": "membership",
+        "小程序适配": "mini_program_adapter",
         "其他服务": END
     }
 )
@@ -399,6 +538,38 @@ builder.add_edge("festival_event", END)
 
 # 游客反馈流程
 builder.add_edge("feedback", END)
+
+# ==================== 商业化功能流程 ====================
+
+# 用户画像流程
+builder.add_edge("user_profile", END)
+
+# 个性化推荐流程
+builder.add_edge("personalized_recommend", END)
+
+# 购票支付流程
+builder.add_edge("ticket_payment", END)
+
+# 实时导航流程
+builder.add_edge("realtime_navigation", END)
+
+# 商品推荐流程
+builder.add_edge("product_recommend", END)
+
+# 推广链接流程
+builder.add_edge("affiliate_link", END)
+
+# 广告服务流程
+builder.add_edge("ad_service", END)
+
+# 会员服务流程
+builder.add_edge("membership", END)
+
+# Redis缓存流程
+builder.add_edge("redis_cache", END)
+
+# 小程序适配流程
+builder.add_edge("mini_program_adapter", END)
 
 # 编译图
 main_graph = builder.compile()
