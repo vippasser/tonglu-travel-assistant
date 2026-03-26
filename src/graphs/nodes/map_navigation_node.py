@@ -119,8 +119,8 @@ def map_navigation_node(
     }
     
     # 从LLM响应中提取距离和时长
-    distance = "约5公里"
-    duration = "约15分钟"
+    distance = ""
+    duration = ""
     lines = response_text.split("\n")
     
     for line in lines:
@@ -130,35 +130,36 @@ def map_navigation_node(
         elif "时间" in line or "分钟" in line or "小时" in line:
             duration = line
     
-    # 生成导航步骤
+    # 从LLM响应中提取导航步骤
     navigation_steps: List[Dict[str, Any]] = []
-    
-    if state.navigation_type == "walking":
-        navigation_steps = [
-            {"step": 1, "instruction": f"从{state.start_point}出发", "distance": ""},
-            {"step": 2, "instruction": "沿主干道向南步行", "distance": "约500米"},
-            {"step": 3, "instruction": "右转进入景区路", "distance": "约300米"},
-            {"step": 4, "instruction": f"到达{state.end_point}", "distance": ""}
-        ]
-    else:
-        navigation_steps = [
-            {"step": 1, "instruction": f"从{state.start_point}出发", "distance": ""},
-            {"step": 2, "instruction": "沿主路行驶", "distance": "约3公里"},
-            {"step": 3, "instruction": "右转进入景区方向", "distance": "约1公里"},
-            {"step": 4, "instruction": f"到达{state.end_point}停车场", "distance": ""}
-        ]
-    
-    # 从响应中提取导航步骤
     step_num = 0
+    
     for line in lines:
         line = line.strip()
-        if line and ("第" in line or "步" in line or "→" in line or "然后" in line):
+        if not line:
+            continue
+        # 检测导航步骤（通常以数字、第、步开头）
+        if line.startswith("第") or line.startswith("步") or "→" in line or "然后" in line or line[0].isdigit():
             step_num += 1
             navigation_steps.append({
                 "step": step_num,
                 "instruction": line,
                 "distance": ""
             })
+    
+    # 如果LLM没有返回导航步骤，使用响应文本作为整体描述
+    if not navigation_steps:
+        navigation_steps = [{
+            "step": 1,
+            "instruction": response_text,
+            "distance": distance
+        }]
+    
+    # 如果没有提取到距离和时长，使用LLM响应
+    if not distance:
+        distance = "请参考具体路线"
+    if not duration:
+        duration = "请参考实际情况"
     
     # 导航提示
     tips = response_text if response_text else "建议提前查看地图，注意景区开放时间和停车位置。"

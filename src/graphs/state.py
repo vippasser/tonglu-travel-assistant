@@ -280,3 +280,119 @@ class TranslationOutput(BaseModel):
     usage_tips: str = Field(default="", description="使用场景提示")
 
 
+# 16. 游记文案生成节点
+class TravelDiaryInput(BaseModel):
+    """游记文案生成节点的输入"""
+    scenic_spot: str = Field(default="", description="景点名称")
+    style: str = Field(default="xiaohongshu", description="文案风格：xiaohongshu/wechat/douyin")
+    user_input: str = Field(default="", description="用户输入")
+    user_image: Optional[File] = Field(default=None, description="用户上传的图片")
+
+
+class TravelDiaryOutput(BaseModel):
+    """游记文案生成节点的输出"""
+    diary_content: str = Field(..., description="生成的游记文案")
+    title: str = Field(default="", description="文案标题")
+    tags: List[str] = Field(default_factory=list, description="标签列表")
+    emojis: str = Field(default="", description="表情符号")
+
+
+# 17. AI特效视频节点
+class AIVideoInput(BaseModel):
+    """AI特效视频节点的输入"""
+    scenic_spot: str = Field(default="", description="景点名称")
+    video_type: str = Field(default="checkin", description="视频类型：checkin/scenery/story")
+    user_input: str = Field(default="", description="用户输入")
+    user_image: Optional[File] = Field(default=None, description="用户上传的图片")
+
+
+class AIVideoOutput(BaseModel):
+    """AI特效视频节点的输出"""
+    video_url: str = Field(..., description="生成的视频URL")
+    video_description: str = Field(default="", description="视频描述")
+    duration: str = Field(default="", description="视频时长")
+    cover_url: str = Field(default="", description="视频封面URL")
+
+
+# 18. 游历报告节点
+class TravelReportInput(BaseModel):
+    """游历报告节点的输入"""
+    user_id: str = Field(default="", description="用户ID")
+    date_range: str = Field(default="", description="日期范围")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class TravelReportOutput(BaseModel):
+    """游历报告节点的输出"""
+    report_content: str = Field(..., description="游历报告内容")
+    visited_spots: List[str] = Field(default_factory=list, description="已游览景点")
+    statistics: Dict[str, Any] = Field(default_factory=dict, description="统计数据")
+    suggestions: str = Field(default="", description="后续建议")
+
+
+# 19. 打卡排名节点
+class CheckinRankingInput(BaseModel):
+    """打卡排名节点的输入"""
+    user_id: str = Field(default="", description="用户ID")
+    scenic_spot: str = Field(default="", description="景点名称")
+    action: str = Field(default="checkin", description="操作类型：checkin/ranking/achievements")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class CheckinRankingOutput(BaseModel):
+    """打卡排名节点的输出"""
+    checkin_result: str = Field(..., description="打卡结果")
+    ranking_info: Dict[str, Any] = Field(default_factory=dict, description="排名信息")
+    achievements: List[str] = Field(default_factory=list, description="成就列表")
+    points: int = Field(default=0, description="获得积分")
+
+
+# 20. 祈福抽签节点
+class LuckyDrawInput(BaseModel):
+    """祈福抽签节点的输入"""
+    draw_type: str = Field(default="fortune", description="抽签类型：fortune/blessing/wish")
+    scenic_spot: str = Field(default="", description="景点名称")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class LuckyDrawOutput(BaseModel):
+    """祈福抽签节点的输出"""
+    draw_result: str = Field(..., description="抽签结果")
+    blessing_text: str = Field(default="", description="祝福语")
+    lucky_item: str = Field(default="", description="幸运物品")
+    tips: str = Field(default="", description="温馨提示")
+
+
+# 21. 节日活动节点
+class FestivalEventInput(BaseModel):
+    """节日活动节点的输入"""
+    festival: str = Field(default="", description="节日名称")
+    action: str = Field(default="query", description="操作类型：query/activity/detail")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class FestivalEventOutput(BaseModel):
+    """节日活动节点的输出"""
+    event_info: str = Field(..., description="活动信息")
+    activities: List[Dict[str, Any]] = Field(default_factory=list, description="活动列表")
+    discounts: List[str] = Field(default_factory=list, description="优惠信息")
+    time_range: str = Field(default="", description="活动时间")
+
+
+# 22. 游客反馈节点
+class FeedbackInput(BaseModel):
+    """游客反馈节点的输入"""
+    feedback_type: str = Field(default="suggestion", description="反馈类型：suggestion/complaint/praise")
+    feedback_content: str = Field(default="", description="反馈内容")
+    scenic_spot: str = Field(default="", description="景点名称")
+    user_input: str = Field(default="", description="用户输入")
+
+
+class FeedbackOutput(BaseModel):
+    """游客反馈节点的输出"""
+    feedback_id: str = Field(..., description="反馈ID")
+    response: str = Field(default="", description="回复内容")
+    status: str = Field(default="", description="处理状态")
+    thanks_message: str = Field(default="", description="感谢语")
+
+

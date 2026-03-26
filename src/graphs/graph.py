@@ -28,6 +28,13 @@ from graphs.nodes.find_restroom_node import find_restroom_node
 from graphs.nodes.map_navigation_node import map_navigation_node
 from graphs.nodes.travel_guide_node import travel_guide_node
 from graphs.nodes.translation_node import translation_node
+from graphs.nodes.travel_diary_node import travel_diary_node
+from graphs.nodes.ai_video_node import ai_video_node
+from graphs.nodes.travel_report_node import travel_report_node
+from graphs.nodes.checkin_ranking_node import checkin_ranking_node
+from graphs.nodes.lucky_draw_node import lucky_draw_node
+from graphs.nodes.festival_event_node import festival_event_node
+from graphs.nodes.feedback_node import feedback_node
 
 
 # ==================== 条件判断函数 ====================
@@ -63,6 +70,20 @@ def route_by_intent(state: IntentRecognitionOutput) -> str:
         return "攻略种草"
     elif intent == "translation":
         return "翻译助手"
+    elif intent == "travel_diary":
+        return "游记文案"
+    elif intent == "ai_video":
+        return "AI视频"
+    elif intent == "travel_report":
+        return "游历报告"
+    elif intent == "checkin_ranking":
+        return "打卡排名"
+    elif intent == "lucky_draw":
+        return "祈福抽签"
+    elif intent == "festival_event":
+        return "节日活动"
+    elif intent == "feedback":
+        return "游客反馈"
     else:
         return "其他服务"
 
@@ -219,6 +240,76 @@ builder.add_node(
     }
 )
 
+# 16. 游记文案生成节点
+builder.add_node(
+    "travel_diary",
+    travel_diary_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/travel_diary_llm_cfg.json"
+    }
+)
+
+# 17. AI特效视频节点
+builder.add_node(
+    "ai_video",
+    ai_video_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/ai_video_llm_cfg.json"
+    }
+)
+
+# 18. 游历报告节点
+builder.add_node(
+    "travel_report",
+    travel_report_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/travel_report_llm_cfg.json"
+    }
+)
+
+# 19. 打卡排名节点
+builder.add_node(
+    "checkin_ranking",
+    checkin_ranking_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/checkin_ranking_llm_cfg.json"
+    }
+)
+
+# 20. 祈福抽签节点
+builder.add_node(
+    "lucky_draw",
+    lucky_draw_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/lucky_draw_llm_cfg.json"
+    }
+)
+
+# 21. 节日活动节点
+builder.add_node(
+    "festival_event",
+    festival_event_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/festival_event_llm_cfg.json"
+    }
+)
+
+# 22. 游客反馈节点
+builder.add_node(
+    "feedback",
+    feedback_node,
+    metadata={
+        "type": "agent",
+        "llm_cfg": "config/feedback_llm_cfg.json"
+    }
+)
+
 # 设置入口点
 builder.set_entry_point("intent_recognition")
 
@@ -239,6 +330,13 @@ builder.add_conditional_edges(
         "地图导览": "map_navigation",
         "攻略种草": "travel_guide",
         "翻译助手": "translation",
+        "游记文案": "travel_diary",
+        "AI视频": "ai_video",
+        "游历报告": "travel_report",
+        "打卡排名": "checkin_ranking",
+        "祈福抽签": "lucky_draw",
+        "节日活动": "festival_event",
+        "游客反馈": "feedback",
         "其他服务": END
     }
 )
@@ -280,6 +378,27 @@ builder.add_edge("travel_guide", END)
 
 # 翻译助手流程
 builder.add_edge("translation", END)
+
+# 游记文案流程
+builder.add_edge("travel_diary", END)
+
+# AI视频流程
+builder.add_edge("ai_video", END)
+
+# 游历报告流程
+builder.add_edge("travel_report", END)
+
+# 打卡排名流程
+builder.add_edge("checkin_ranking", END)
+
+# 祈福抽签流程
+builder.add_edge("lucky_draw", END)
+
+# 节日活动流程
+builder.add_edge("festival_event", END)
+
+# 游客反馈流程
+builder.add_edge("feedback", END)
 
 # 编译图
 main_graph = builder.compile()

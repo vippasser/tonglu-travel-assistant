@@ -42,6 +42,27 @@
 ### 12. 翻译助手 ✅
 用户输入文本 → AI智能翻译 → 提供发音提示 → 说明使用场景
 
+### 13. 游记文案生成 ✅
+用户提供景点 → AI生成文案 → 返回标题标签 → 适合各平台分享
+
+### 14. AI特效视频 ✅
+用户提供景点 → AI生成创意 → 视频描述提示 → 支持多种类型
+
+### 15. 游历报告 ✅
+用户请求报告 → AI统计数据 → 生成游览总结 → 提供后续建议
+
+### 16. 打卡排名 ✅
+用户打卡景点 → 记录游览足迹 → 查看排名成就 → 获得积分奖励
+
+### 17. 祈福抽签 ✅
+用户抽签祈福 → AI生成签文 → 提供祝福语 → 趣味互动体验
+
+### 18. 节日活动 ✅
+用户查询活动 → AI检索信息 → 推送活动详情 → 提供优惠信息
+
+### 19. 游客反馈 ✅
+用户提交反馈 → AI分类处理 → 生成回复内容 → 记录反馈ID
+
 ## 节点清单
 
 | 节点名 | 文件位置 | 类型 | 功能描述 | 分支逻辑 | 配置文件 |
@@ -62,6 +83,13 @@
 | map_navigation | `nodes/map_navigation_node.py` | agent | 提供景点间的路线规划和导航服务 | - | `config/map_navigation_llm_cfg.json` |
 | travel_guide | `nodes/travel_guide_node.py` | agent | 提供旅游攻略、热门推荐、拍照打卡点 | - | `config/travel_guide_llm_cfg.json` |
 | translation | `nodes/translation_node.py` | agent | 提供中英日韩多语言翻译服务 | - | `config/translation_llm_cfg.json` |
+| travel_diary | `nodes/travel_diary_node.py` | agent | 生成朋友圈、小红书、抖音等平台的游记文案 | - | `config/travel_diary_llm_cfg.json` |
+| ai_video | `nodes/ai_video_node.py` | agent | 生成景点打卡视频、风景视频、故事视频等 | - | `config/ai_video_llm_cfg.json` |
+| travel_report | `nodes/travel_report_node.py` | agent | 根据游览记录生成旅游总结报告 | - | `config/travel_report_llm_cfg.json` |
+| checkin_ranking | `nodes/checkin_ranking_node.py` | agent | 景点打卡、排行榜查询、成就展示 | - | `config/checkin_ranking_llm_cfg.json` |
+| lucky_draw | `nodes/lucky_draw_node.py` | agent | 祈福抽签、许愿祝福等趣味互动 | - | `config/lucky_draw_llm_cfg.json` |
+| festival_event | `nodes/festival_event_node.py` | agent | 节假日活动推送、优惠信息 | - | `config/festival_event_llm_cfg.json` |
+| feedback | `nodes/feedback_node.py` | agent | 游客反馈收集和处理 | - | `config/feedback_llm_cfg.json` |
 
 **类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支) / looparray(列表循环) / loopcond(条件循环)
 
@@ -85,6 +113,13 @@
     ├─ 地图导览 → 地图导览 (map_navigation) → END
     ├─ 攻略种草 → 攻略种草 (travel_guide) → END
     ├─ 翻译助手 → 翻译助手 (translation) → END
+    ├─ 游记文案 → 游记文案 (travel_diary) → END
+    ├─ AI视频 → AI视频 (ai_video) → END
+    ├─ 游历报告 → 游历报告 (travel_report) → END
+    ├─ 打卡排名 → 打卡排名 (checkin_ranking) → END
+    ├─ 祈福抽签 → 祈福抽签 (lucky_draw) → END
+    ├─ 节日活动 → 节日活动 (festival_event) → END
+    ├─ 游客反馈 → 游客反馈 (feedback) → END
     └─ 其他服务 → END
 ```
 
@@ -95,6 +130,23 @@
 - **story_generation**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 - **audio_broadcast**: 语音合成 (TTS - zh_female_vv_uranus_bigtts)
 - **weather_service**: Web搜索 (获取实时天气数据)
+- **restaurant_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **hotel_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **ticket_service**: 大语言模型 (doubao-seed-1-8-251228) + 知识库 + Web搜索
+- **trip_planning**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **ai_companion**: 大语言模型 (doubao-seed-1-8-251228) + 语音合成 (TTS) + 知识库
+- **scenic_map**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **find_restroom**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **map_navigation**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **travel_guide**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **translation**: 大语言模型 (doubao-seed-1-8-251228)
+- **travel_diary**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **ai_video**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **travel_report**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **checkin_ranking**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **lucky_draw**: 大语言模型 (doubao-seed-1-8-251228)
+- **festival_event**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **feedback**: 大语言模型 (doubao-seed-1-8-251228)
 - **restaurant_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 - **hotel_recommend**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
 - **ticket_service**: 大语言模型 (doubao-seed-1-8-251228) + 知识库 + Web搜索
@@ -169,14 +221,17 @@
 ✅ 攻略种草功能
 ✅ 翻译助手功能
 
-### 第二阶段（待开发）
-- [ ] 游记文案生成
-- [ ] AI特效视频
-- [ ] 游历报告
-- [ ] 打卡排名
-- [ ] 祈福抽签
-- [ ] 节日活动
-- [ ] 游客心声反馈
+### 第二阶段（已完成）✅
+✅ 游记文案生成功能
+✅ AI特效视频功能
+✅ 游历报告功能
+✅ 打卡排名功能
+✅ 祈福抽签功能
+✅ 节日活动功能
+✅ 游客反馈功能
+
+### 项目状态
+🎉 **全部功能开发完成！** 共计19项功能，涵盖桐庐旅游全方位服务。
 
 ## 技术栈
 

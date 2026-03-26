@@ -127,6 +127,27 @@ def intent_recognition_node(
     elif "translation" in response_text.lower():
         intent = "translation"
         confidence = 0.9
+    elif "travel_diary" in response_text.lower():
+        intent = "travel_diary"
+        confidence = 0.9
+    elif "ai_video" in response_text.lower():
+        intent = "ai_video"
+        confidence = 0.9
+    elif "travel_report" in response_text.lower():
+        intent = "travel_report"
+        confidence = 0.9
+    elif "checkin_ranking" in response_text.lower():
+        intent = "checkin_ranking"
+        confidence = 0.9
+    elif "lucky_draw" in response_text.lower():
+        intent = "lucky_draw"
+        confidence = 0.9
+    elif "festival_event" in response_text.lower():
+        intent = "festival_event"
+        confidence = 0.9
+    elif "feedback" in response_text.lower():
+        intent = "feedback"
+        confidence = 0.9
     elif "weather" in response_text.lower():
         intent = "weather"
         confidence = 0.9
