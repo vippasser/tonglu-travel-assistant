@@ -1,0 +1,144 @@
+# 桐庐旅游百事通 AI 小助手
+
+## 项目概述
+- **名称**: 桐庐旅游百事通
+- **功能**: 智能旅游助手，支持景点识别、语音讲解、天气查询、美食推荐、酒店推荐等功能
+
+## 核心功能流程
+
+### 1. 景点识别与讲解（主要功能）
+用户上传景区照片 → AI识别景点 → 生成有趣的故事 → 语音播报
+
+### 2. 其他功能（规划中）
+- 智能购票
+- 天气服务
+- AI伴游
+- 行程规划
+- 找洗手间
+- 攻略种草
+- 景点地图
+- 地图导览
+- 翻译助手
+
+## 节点清单
+
+| 节点名 | 文件位置 | 类型 | 功能描述 | 分支逻辑 | 配置文件 |
+|-------|---------|------|---------|---------|---------|
+| intent_recognition | `nodes/intent_recognition_node.py` | agent | 识别用户意图（景点识别/天气/美食/酒店等） | - | `config/intent_recognition_llm_cfg.json` |
+| route_by_intent | `graph.py` | condition | 根据意图路由到不同服务 | "景点识别"→scenic_recognition, 其他→END | - |
+| scenic_recognition | `nodes/scenic_recognition_node.py` | agent | 使用多模态模型识别图片中的景点 | - | `config/scenic_recognition_llm_cfg.json` |
+| story_generation | `nodes/story_generation_node.py` | agent | 从知识库检索并生成有趣的景点故事 | - | `config/story_generation_llm_cfg.json` |
+| audio_broadcast | `nodes/audio_broadcast_node.py` | task | 将景点故事转换为语音输出 | - | - |
+
+**类型说明**: task(任务节点) / agent(大模型节点) / condition(条件分支) / looparray(列表循环) / loopcond(条件循环)
+
+## 工作流结构
+
+```
+用户输入（文本+图片）
+    ↓
+意图识别 (intent_recognition)
+    ↓
+意图路由 (route_by_intent)
+    ├─ 景点识别 → 景点识别 (scenic_recognition) → 故事生成 (story_generation) → 语音播报 (audio_broadcast) → END
+    ├─ 天气服务 → END (待实现)
+    ├─ 美食推荐 → END (待实现)
+    ├─ 酒店推荐 → END (待实现)
+    ├─ 购票服务 → END (待实现)
+    └─ 其他服务 → END
+```
+
+## 技能使用
+
+- **intent_recognition**: 大语言模型 (doubao-seed-1-8-251228)
+- **scenic_recognition**: 多模态大模型 (doubao-seed-1-6-vision-250815)
+- **story_generation**: 大语言模型 (doubao-seed-1-8-251228) + 知识库
+- **audio_broadcast**: 语音合成 (TTS - zh_female_vv_uranus_bigtts)
+
+## 配置文件说明
+
+### intent_recognition_llm_cfg.json
+- **用途**: 意图识别节点配置
+- **模型**: doubao-seed-1-8-251228
+- **温度**: 0.3 (低创造性，高准确性)
+- **功能**: 识别用户意图类型
+
+### scenic_recognition_llm_cfg.json
+- **用途**: 景点识别节点配置
+- **模型**: doubao-seed-1-6-vision-250815 (多模态)
+- **温度**: 0.3 (低创造性，高准确性)
+- **功能**: 识别图片中的桐庐景点
+
+### story_generation_llm_cfg.json
+- **用途**: 故事生成节点配置
+- **模型**: doubao-seed-1-8-251228
+- **温度**: 0.8 (高创造性)
+- **功能**: 生成轻松有趣的景点故事
+
+## 知识库使用
+
+景点故事生成节点会从知识库中检索相关景点信息：
+- 搜索关键词：景点名称 + 桐庐 + 景点介绍 + 历史故事
+- Top-K: 3
+- 最小相似度: 0.3
+
+## 数据流
+
+### 输入 (GraphInput)
+- `user_input`: 用户输入的文本或问题
+- `user_image`: 用户上传的图片（可选）
+- `user_audio`: 用户上传的音频（可选）
+
+### 输出 (GraphOutput)
+- `intent`: 识别出的用户意图
+- `scenic_spot_name`: 识别出的景点名称
+- `spot_story`: 生成的景点故事
+- `story_audio_url`: 故事音频URL
+- `story_audio_size`: 音频文件大小（字节）
+- `function_response`: 其他功能的响应结果
+- `error_message`: 错误信息
+
+## 后续开发计划
+
+### 第一阶段（已完成）
+✅ 景点识别与语音讲解核心功能
+
+### 第二阶段（待开发）
+- [ ] 天气服务节点
+- [ ] 美食推荐节点
+- [ ] 酒店推荐节点
+- [ ] 智能购票节点
+- [ ] 行程规划节点
+
+### 第三阶段（待开发）
+- [ ] 地图导览功能
+- [ ] 找洗手间功能
+- [ ] 攻略种草功能
+- [ ] AI伴游功能
+- [ ] 翻译助手功能
+
+### 第四阶段（待开发）
+- [ ] 游记文案生成
+- [ ] AI特效视频
+- [ ] 游历报告
+- [ ] 打卡排名
+- [ ] 祈福抽签
+- [ ] 节日活动
+- [ ] 游客心声反馈
+
+## 技术栈
+
+- **框架**: LangGraph 1.0
+- **语言**: Python 3.x
+- **大模型**: 豆包系列（Doubao）
+- **多模态**: Doubao Vision
+- **语音合成**: TTS
+- **知识库**: 向量检索
+
+## 注意事项
+
+1. 所有景点资料需要导入知识库
+2. 配置文件必须使用真实的model_id
+3. 节点函数签名严格遵循规范：`(state: NodeInput, config: RunnableConfig, runtime: Runtime[Context]) -> NodeOutput`
+4. 多模态节点使用 `doubao-seed-1-6-vision-250815` 模型
+5. 文本生成节点使用 `doubao-seed-1-8-251228` 模型
