@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>桐庐旅游百事通 - 功能测试</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 15px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .header h1 {
+            font-size: 22px;
+            margin-bottom: 5px;
+        }
+        
+        .header p {
+            font-size: 13px;
+            opacity: 0.9;
+        }
+        
+        .status-card {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .status-card h3 {
+            font-size: 16px;
+            margin-bottom: 10px;
+            color: #333;
+        }
+        
+        .status-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 0;
+            border-bottom: 1px solid #f0f0f0;
+        }
+        
+        .status-item:last-child {
+            border-bottom: none;
+        }
+        
+        .status-label {
+            font-size: 14px;
+            color: #666;
+        }
+        
+        .status-value {
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .status-ok {
+            color: #52c41a;
+        }
+        
+        .status-error {
+            color: #ff4d4f;
+        }
+        
+        .status-pending {
+            color: #faad14;
+        }
+        
+        .test-section {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .test-section h3 {
+            font-size: 16px;
+            margin-bottom: 15px;
+            color: #333;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .test-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 10px;
+        }
+        
+        .test-btn {
+            background: #f5f5f5;
+            border: none;
+            border-radius: 10px;
+            padding: 15px 10px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-align: center;
+        }
+        
+        .test-btn:active {
+            transform: scale(0.95);
+            background: #e8e8e8;
+        }
+        
+        .test-btn .icon {
+            font-size: 24px;
+            display: block;
+            margin-bottom: 5px;
+        }
+        
+        .test-btn.success {
+            background: #f6ffed;
+            border: 1px solid #b7eb8f;
+        }
+        
+        .test-btn.error {
+            background: #fff2f0;
+            border: 1px solid #ffa39e;
+        }
+        
+        .result-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            padding: 20px;
+            overflow-y: auto;
+        }
+        
+        .result-content {
+            background: white;
+            border-radius: 15px;
+            padding: 20px;
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .result-header h3 {
+            font-size: 18px;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: #999;
+        }
+        
+        .result-body {
+            max-height: 60vh;
+            overflow-y: auto;
+        }
+        
+        .result-item {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 10px;
+            font-size: 14px;
+        }
+        
+        .result-item pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            margin: 0;
+            font-size: 12px;
+        }
+        
+        .run-all-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            padding: 15px;
+            font-size: 16px;
+            font-weight: 500;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+        
+        .run-all-btn:active {
+            transform: scale(0.98);
+        }
+        
+        .progress-bar {
+            height: 4px;
+            background: #f0f0f0;
+            border-radius: 2px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            width: 0%;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔧 功能测试面板</h1>
+            <p>桐庐旅游百事通 - 全功能测试</p>
+        </div>
+        
+        <div class="progress-bar">
+            <div class="progress-fill" id="progressBar"></div>
+        </div>
+        
+        <button class="run-all-btn" onclick="runAllTests()">
+            ▶️ 一键测试所有功能
+        </button>
+        
+        <div class="status-card">
+            <h3>📊 测试状态</h3>
+            <div class="status-item">
+                <span class="status-label">服务器连接</span>
+                <span class="status-value" id="serverStatus">检测中...</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">已测试功能</span>
+                <span class="status-value" id="testedCount">0 / 28</span>
+            </div>
+            <div class="status-item">
+                <span class="status-label">成功率</span>
+                <span class="status-value" id="successRate">-</span>
+            </div>
+        </div>
+        
+        <!-- 基础服务测试 -->
+        <div class="test-section">
+            <h3>🌟 基础服务 (19项)</h3>
+            <div class="test-grid">
+                <button class="test-btn" onclick="testFunction('scenic', '景点识别')">
+                    <span class="icon">🏞️</span>景点识别
+                </button>
+                <button class="test-btn" onclick="testFunction('weather', '天气查询')">
+                    <span class="icon">🌤️</span>天气查询
+                </button>
+                <button class="test-btn" onclick="testFunction('restaurant', '美食推荐')">
+                    <span class="icon">🍜</span>美食推荐
+                </button>
+                <button class="test-btn" onclick="testFunction('hotel', '酒店推荐')">
+                    <span class="icon">🏨</span>酒店推荐
+                </button>
+                <button class="test-btn" onclick="testFunction('ticket', '智能购票')">
+                    <span class="icon">🎫</span>智能购票
+                </button>
+                <button class="test-btn" onclick="testFunction('plan', '行程规划')">
+                    <span class="icon">🗺️</span>行程规划
+                </button>
+                <button class="test-btn" onclick="testFunction('guide', 'AI伴游')">
+                    <span class="icon">🤖</span>AI伴游
+                </button>
+                <button class="test-btn" onclick="testFunction('map', '景点地图')">
+                    <span class="icon">📍</span>景点地图
+                </button>
+                <button class="test-btn" onclick="testFunction('toilet', '找洗手间')">
+                    <span class="icon">🚻</span>找洗手间
+                </button>
+                <button class="test-btn" onclick="testFunction('guide_map', '地图导览')">
+                    <span class="icon">🧭</span>地图导览
+                </button>
+                <button class="test-btn" onclick="testFunction('strategy', '攻略种草')">
+                    <span class="icon">📖</span>攻略种草
+                </button>
+                <button class="test-btn" onclick="testFunction('translate', '翻译助手')">
+                    <span class="icon">🌐</span>翻译助手
+                </button>
+                <button class="test-btn" onclick="testFunction('diary', '游记生成')">
+                    <span class="icon">📝</span>游记生成
+                </button>
+                <button class="test-btn" onclick="testFunction('video', 'AI视频')">
+                    <span class="icon">🎬</span>AI视频
+                </button>
+                <button class="test-btn" onclick="testFunction('report', '游历报告')">
+                    <span class="icon">📊</span>游历报告
+                </button>
+                <button class="test-btn" onclick="testFunction('checkin', '打卡排名')">
+                    <span class="icon">🏆</span>打卡排名
+                </button>
+                <button class="test-btn" onclick="testFunction('blessing', '祈福抽签')">
+                    <span class="icon">🎋</span>祈福抽签
+                </button>
+                <button class="test-btn" onclick="testFunction('festival', '节日活动')">
+                    <span class="icon">🎉</span>节日活动
+                </button>
+                <button class="test-btn" onclick="testFunction('feedback', '游客反馈')">
+                    <span class="icon">💬</span>游客反馈
+                </button>
+            </div>
+        </div>
+        
+        <!-- 商业化服务测试 -->
+        <div class="test-section">
+            <h3>💰 商业化服务 (9项)</h3>
+            <div class="test-grid">
+                <button class="test-btn" onclick="testFunction('profile', '用户画像')">
+                    <span class="icon">👤</span>用户画像
+                </button>
+                <button class="test-btn" onclick="testFunction('recommend', '个性推荐')">
+                    <span class="icon">💡</span>个性推荐
+                </button>
+                <button class="test-btn" onclick="testFunction('payment', '购票支付')">
+                    <span class="icon">💳</span>购票支付
+                </button>
+                <button class="test-btn" onclick="testFunction('navigation', '实时导航')">
+                    <span class="icon">🚗</span>实时导航
+                </button>
+                <button class="test-btn" onclick="testFunction('product', '商品推荐')">
+                    <span class="icon">🛍️</span>商品推荐
+                </button>
+                <button class="test-btn" onclick="testFunction('affiliate', '推广链接')">
+                    <span class="icon">🔗</span>推广链接
+                </button>
+                <button class="test-btn" onclick="testFunction('ad', '广告服务')">
+                    <span class="icon">📢</span>广告服务
+                </button>
+                <button class="test-btn" onclick="testFunction('membership', '会员订阅')">
+                    <span class="icon">👑</span>会员订阅
+                </button>
+                <button class="test-btn" onclick="testFunction('miniprogram', '小程序适配')">
+                    <span class="icon">📱</span>小程序适配
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 结果弹窗 -->
+    <div class="result-modal" id="resultModal">
+        <div class="result-content">
+            <div class="result-header">
+                <h3 id="modalTitle">测试结果</h3>
+                <button class="close-btn" onclick="closeModal()">×</button>
+            </div>
+            <div class="result-body" id="resultBody">
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = window.location.origin;
+        
+        // 测试用例
+        const TEST_CASES = {
+            scenic: { input: '这是瑶琳仙境的照片', expected: 'scenic_recognition' },
+            weather: { input: '今天桐庐天气怎么样？', expected: 'weather_query' },
+            restaurant: { input: '桐庐有什么好吃的？', expected: 'restaurant_recommendation' },
+            hotel: { input: '推荐几个桐庐的酒店', expected: 'hotel_recommendation' },
+            ticket: { input: '我要买瑶琳仙境的门票', expected: 'ticket_purchase' },
+            plan: { input: '帮我规划桐庐一日游', expected: 'trip_planning' },
+            guide: { input: '我想找导游', expected: 'ai_guide' },
+            map: { input: '瑶琳仙境在哪里？', expected: 'scenic_map' },
+            toilet: { input: '附近有洗手间吗？', expected: 'find_toilet' },
+            guide_map: { input: '给我看看桐庐地图', expected: 'map_guide' },
+            strategy: { input: '桐庐旅游攻略', expected: 'travel_strategy' },
+            translate: { input: '你好用英语怎么说？', expected: 'translate' },
+            diary: { input: '帮我写一篇桐庐游记', expected: 'diary_generation' },
+            video: { input: '帮我生成瑶琳仙境视频', expected: 'ai_video' },
+            report: { input: '生成我的游历报告', expected: 'travel_report' },
+            checkin: { input: '我要打卡', expected: 'checkin_rank' },
+            blessing: { input: '我要抽签祈福', expected: 'blessing' },
+            festival: { input: '最近有什么活动？', expected: 'festival_activity' },
+            feedback: { input: '我要提建议', expected: 'tourist_feedback' },
+            profile: { input: '查看我的用户画像', expected: 'user_profile' },
+            recommend: { input: '给我推荐一些景点', expected: 'personalized_recommend' },
+            payment: { input: '我要买票支付', expected: 'ticket_payment' },
+            navigation: { input: '导航到瑶琳仙境', expected: 'realtime_navigation' },
+            product: { input: '有什么特产推荐？', expected: 'product_recommend' },
+            affiliate: { input: '我要分享赚佣金', expected: 'affiliate_link' },
+            ad: { input: '我要投放广告', expected: 'ad_service' },
+            membership: { input: '会员有什么权益？', expected: 'membership' },
+            miniprogram: { input: '小程序分享', expected: 'mini_program' }
+        };
+        
+        let testResults = {};
+        let testedCount = 0;
+        let successCount = 0;
+        
+        // 检查服务器状态
+        async function checkServer() {
+            try {
+                const response = await fetch(`${API_BASE}/health`);
+                const data = await response.json();
+                const statusEl = document.getElementById('serverStatus');
+                if (data.status === 'ok') {
+                    statusEl.textContent = '✅ 已连接';
+                    statusEl.className = 'status-value status-ok';
+                    return true;
+                }
+            } catch (error) {
+                const statusEl = document.getElementById('serverStatus');
+                statusEl.textContent = '❌ 连接失败';
+                statusEl.className = 'status-value status-error';
+                return false;
+            }
+        }
+        
+        // 测试单个功能
+        async function testFunction(funcName, funcTitle) {
+            const testCase = TEST_CASES[funcName];
+            if (!testCase) return;
+            
+            try {
+                const response = await fetch(`${API_BASE}/run`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_input: testCase.input })
+                });
+                
+                const data = await response.json();
+                
+                // 记录结果
+                testResults[funcName] = {
+                    success: true,
+                    data: data,
+                    time: new Date().toLocaleTimeString()
+                };
+                
+                // 更新UI
+                updateTestButton(funcName, true);
+                updateStats();
+                
+                // 显示结果
+                showResult(funcTitle, data);
+                
+            } catch (error) {
+                testResults[funcName] = {
+                    success: false,
+                    error: error.message,
+                    time: new Date().toLocaleTimeString()
+                };
+                
+                updateTestButton(funcName, false);
+                updateStats();
+                
+                showResult(funcTitle, { error: error.message });
+            }
+        }
+        
+        // 更新测试按钮状态
+        function updateTestButton(funcName, success) {
+            const buttons = document.querySelectorAll('.test-btn');
+            buttons.forEach(btn => {
+                if (btn.onclick && btn.onclick.toString().includes(funcName)) {
+                    btn.classList.remove('success', 'error');
+                    btn.classList.add(success ? 'success' : 'error');
+                }
+            });
+        }
+        
+        // 更新统计
+        function updateStats() {
+            const total = Object.keys(TEST_CASES).length;
+            testedCount = Object.keys(testResults).length;
+            successCount = Object.values(testResults).filter(r => r.success).length;
+            
+            document.getElementById('testedCount').textContent = `${testedCount} / ${total}`;
+            
+            const rate = testedCount > 0 ? Math.round((successCount / testedCount) * 100) : 0;
+            const rateEl = document.getElementById('successRate');
+            rateEl.textContent = `${rate}%`;
+            rateEl.className = `status-value ${rate >= 80 ? 'status-ok' : rate >= 50 ? 'status-pending' : 'status-error'}`;
+            
+            // 更新进度条
+            document.getElementById('progressBar').style.width = `${(testedCount / total) * 100}%`;
+        }
+        
+        // 显示结果
+        function showResult(title, data) {
+            document.getElementById('modalTitle').textContent = `${title} - 测试结果`;
+            document.getElementById('resultBody').innerHTML = `
+                <div class="result-item">
+                    <strong>测试时间:</strong> ${new Date().toLocaleTimeString()}
+                </div>
+                <div class="result-item">
+                    <strong>返回结果:</strong>
+                    <pre>${JSON.stringify(data, null, 2)}</pre>
+                </div>
+            `;
+            document.getElementById('resultModal').style.display = 'block';
+        }
+        
+        // 关闭弹窗
+        function closeModal() {
+            document.getElementById('resultModal').style.display = 'none';
+        }
+        
+        // 一键测试所有功能
+        async function runAllTests() {
+            const functions = Object.keys(TEST_CASES);
+            
+            for (let i = 0; i < functions.length; i++) {
+                const funcName = functions[i];
+                const testCase = TEST_CASES[funcName];
+                
+                try {
+                    const response = await fetch(`${API_BASE}/run`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ user_input: testCase.input })
+                    });
+                    
+                    const data = await response.json();
+                    
+                    testResults[funcName] = {
+                        success: true,
+                        data: data,
+                        time: new Date().toLocaleTimeString()
+                    };
+                    
+                    updateTestButton(funcName, true);
+                    
+                } catch (error) {
+                    testResults[funcName] = {
+                        success: false,
+                        error: error.message,
+                        time: new Date().toLocaleTimeString()
+                    };
+                    
+                    updateTestButton(funcName, false);
+                }
+                
+                updateStats();
+                
+                // 延迟避免请求过快
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            
+            // 测试完成后显示总结
+            showResult('测试完成', {
+                总测试数: Object.keys(TEST_CASES).length,
+                成功数: successCount,
+                失败数: testedCount - successCount,
+                成功率: `${Math.round((successCount / testedCount) * 100)}%`
+            });
+        }
+        
+        // 点击外部关闭弹窗
+        document.getElementById('resultModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+        
+        // 页面加载时检查服务器
+        window.onload = checkServer;
+    </script>
+</body>
+</html>

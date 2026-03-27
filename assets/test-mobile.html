@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>桐庐旅游百事通 - AI助手</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 20px;
+        }
+        
+        .header h1 {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+        
+        .header p {
+            font-size: 14px;
+            opacity: 0.9;
+        }
+        
+        .config-bar {
+            background: rgba(255,255,255,0.2);
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .config-bar input {
+            width: 100%;
+            padding: 10px;
+            border: none;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        
+        .status-bar {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 10px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            font-size: 12px;
+            text-align: center;
+        }
+        
+        .chat-container {
+            background: white;
+            border-radius: 20px;
+            height: 50vh;
+            overflow-y: auto;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .message {
+            margin-bottom: 15px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .message-user {
+            text-align: right;
+        }
+        
+        .message-user .bubble {
+            background: #667eea;
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+        }
+        
+        .message-ai .bubble {
+            background: #f1f3f4;
+            color: #333;
+            border-radius: 18px 18px 18px 4px;
+        }
+        
+        .bubble {
+            display: inline-block;
+            padding: 12px 16px;
+            max-width: 85%;
+            word-wrap: break-word;
+            font-size: 15px;
+            line-height: 1.5;
+        }
+        
+        .input-container {
+            display: flex;
+            gap: 10px;
+            background: white;
+            padding: 15px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.15);
+        }
+        
+        .input-container input {
+            flex: 1;
+            border: none;
+            outline: none;
+            font-size: 16px;
+            padding: 10px;
+        }
+        
+        .input-container button {
+            background: #667eea;
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 25px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        
+        .quick-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+        
+        .quick-btn {
+            background: rgba(255,255,255,0.2);
+            color: white;
+            border: 1px solid rgba(255,255,255,0.3);
+            border-radius: 20px;
+            padding: 8px 16px;
+            font-size: 14px;
+            cursor: pointer;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 2px solid #f3f3f3;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .audio-player {
+            margin-top: 10px;
+            padding: 10px;
+            background: #f8f9fa;
+            border-radius: 10px;
+        }
+        
+        .audio-player audio {
+            width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🏞️ 桐庐旅游百事通</h1>
+            <p>AI智能旅游助手</p>
+        </div>
+        
+        <div class="config-bar">
+            <input type="text" id="apiAddress" placeholder="输入API地址，如：https://abc123.ngrok-free.app" value="">
+        </div>
+        
+        <div class="status-bar" id="statusBar">
+            请输入API地址后点击连接
+        </div>
+        
+        <div class="quick-actions">
+            <button class="quick-btn" onclick="quickSend('桐庐有什么好玩的景点？')">🎯 景点推荐</button>
+            <button class="quick-btn" onclick="quickSend('今天桐庐天气怎么样？')">🌤️ 天气查询</button>
+            <button class="quick-btn" onclick="quickSend('桐庐有什么好吃的？')">🍜 美食推荐</button>
+            <button class="quick-btn" onclick="quickSend('推荐几个酒店')">🏨 酒店推荐</button>
+            <button class="quick-btn" onclick="quickSend('我要买瑶琳仙境门票')">🎫 购票服务</button>
+            <button class="quick-btn" onclick="quickSend('会员有什么权益？')">👑 会员服务</button>
+        </div>
+        
+        <div class="chat-container" id="chatContainer">
+            <div class="message message-ai">
+                <div class="bubble">
+                    👋 你好！我是桐庐旅游百事通AI助手。<br><br>
+                    <b>使用步骤：</b><br>
+                    1️⃣ 在上方输入你的API地址<br>
+                    2️⃣ 点击下方"连接服务器"按钮<br>
+                    3️⃣ 开始对话测试<br><br>
+                    有什么可以帮你的？😊
+                </div>
+            </div>
+        </div>
+        
+        <div class="input-container">
+            <input type="text" id="userInput" placeholder="请输入你的问题..." onkeypress="handleKeyPress(event)">
+            <button id="sendBtn" onclick="connectAndSend()">连接服务器</button>
+        </div>
+    </div>
+    
+    <script>
+        let API_BASE = '';
+        let connected = false;
+        
+        // 获取API地址
+        function getApiBase() {
+            const input = document.getElementById('apiAddress').value.trim();
+            if (input) {
+                // 移除末尾斜杠
+                API_BASE = input.replace(/\/$/, '');
+            } else if (window.location.origin && window.location.protocol !== 'file:') {
+                API_BASE = window.location.origin;
+            }
+            return API_BASE;
+        }
+        
+        // 连接服务器
+        async function connectAndSend() {
+            const apiBase = getApiBase();
+            
+            if (!apiBase) {
+                alert('请输入API地址！');
+                return;
+            }
+            
+            // 测试连接
+            try {
+                document.getElementById('statusBar').textContent = '正在连接...';
+                const response = await fetch(`${apiBase}/health`);
+                const data = await response.json();
+                
+                if (data.status === 'ok') {
+                    connected = true;
+                    document.getElementById('statusBar').textContent = '✅ 已连接: ' + apiBase;
+                    document.getElementById('statusBar').style.background = 'rgba(0,200,0,0.3)';
+                    document.getElementById('sendBtn').textContent = '发送';
+                    document.getElementById('sendBtn').onclick = sendMessage;
+                    
+                    // 发送欢迎消息
+                    sendMessage();
+                }
+            } catch (error) {
+                document.getElementById('statusBar').textContent = '❌ 连接失败: ' + error.message;
+                document.getElementById('statusBar').style.background = 'rgba(200,0,0,0.3)';
+            }
+        }
+        
+        // 发送消息
+        async function sendMessage() {
+            const input = document.getElementById('userInput');
+            const message = input.value.trim();
+            
+            if (!message) {
+                // 如果没输入内容，发送默认问候
+                input.value = '你好';
+            }
+            
+            const msgText = input.value.trim();
+            if (!msgText) return;
+            
+            // 添加用户消息
+            addMessage(msgText, 'user');
+            input.value = '';
+            
+            // 显示加载状态
+            const sendBtn = document.getElementById('sendBtn');
+            sendBtn.disabled = true;
+            sendBtn.innerHTML = '<span class="loading"></span>';
+            
+            try {
+                const response = await fetch(`${API_BASE}/run`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ user_input: msgText })
+                });
+                
+                const data = await response.json();
+                
+                // 处理响应
+                let aiMessage = '';
+                
+                if (data.spot_story) {
+                    aiMessage = data.spot_story;
+                } else if (data.function_response) {
+                    aiMessage = data.function_response;
+                } else if (data.weather_description) {
+                    aiMessage = data.weather_description;
+                } else if (data.restaurant_list && data.restaurant_list.length > 0) {
+                    aiMessage = '为您推荐以下餐厅：\n\n';
+                    data.restaurant_list.forEach((r, i) => {
+                        aiMessage += `${i+1}. ${r.name}\n   ⭐ ${r.rating}分 | 💰 ${r.price}\n   📍 ${r.address}\n\n`;
+                    });
+                } else if (data.hotel_list && data.hotel_list.length > 0) {
+                    aiMessage = '为您推荐以下酒店：\n\n';
+                    data.hotel_list.forEach((h, i) => {
+                        aiMessage += `${i+1}. ${h.name}\n   ⭐ ${h.rating}分 | 💰 ${h.price}\n   📍 ${h.address}\n\n`;
+                    });
+                } else if (data.message) {
+                    aiMessage = data.message;
+                    if (data.payment_url) {
+                        aiMessage += `\n\n💳 支付链接：${data.payment_url}`;
+                    }
+                } else {
+                    aiMessage = JSON.stringify(data, null, 2);
+                }
+                
+                // 添加AI消息
+                addMessage(aiMessage, 'ai');
+                
+                // 如果有语音，添加播放器
+                if (data.story_audio_url) {
+                    addAudioPlayer(data.story_audio_url);
+                }
+                
+            } catch (error) {
+                addMessage(`请求失败：${error.message}`, 'ai');
+            } finally {
+                sendBtn.disabled = false;
+                sendBtn.textContent = '发送';
+            }
+        }
+        
+        // 添加消息
+        function addMessage(text, type) {
+            const container = document.getElementById('chatContainer');
+            const div = document.createElement('div');
+            div.className = `message message-${type}`;
+            div.innerHTML = `<div class="bubble">${text.replace(/\n/g, '<br>')}</div>`;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        // 添加音频播放器
+        function addAudioPlayer(url) {
+            const container = document.getElementById('chatContainer');
+            const div = document.createElement('div');
+            div.className = 'audio-player';
+            div.innerHTML = `
+                <div style="font-size: 12px; color: #666; margin-bottom: 5px;">🎵 语音讲解</div>
+                <audio controls src="${url}"></audio>
+            `;
+            container.appendChild(div);
+            container.scrollTop = container.scrollHeight;
+        }
+        
+        // 快捷发送
+        function quickSend(message) {
+            document.getElementById('userInput').value = message;
+            if (connected) {
+                sendMessage();
+            } else {
+                alert('请先连接服务器！');
+            }
+        }
+        
+        // 回车发送
+        function handleKeyPress(event) {
+            if (event.key === 'Enter' && connected) {
+                sendMessage();
+            }
+        }
+        
+        // 自动检测API地址
+        window.onload = function() {
+            if (window.location.origin && window.location.protocol !== 'file:') {
+                document.getElementById('apiAddress').value = window.location.origin;
+            }
+        };
+    </script>
+</body>
+</html>
